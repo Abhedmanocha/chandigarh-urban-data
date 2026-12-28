@@ -1,0 +1,244 @@
+{
+ "file": "data/raw/zoning/zp_32C.pdf",
+ "sector": "32",
+ "drawing_no": "16",
+ "dated": "1975-02-24",
+ "frame": [
+  103,
+  128,
+  420,
+  747
+ ],
+ "zone_polys": [
+  {
+   "use": "public space",
+   "ring": [
+    [
+     132,
+     708.8
+    ],
+    [
+     127,
+     706
+    ],
+    [
+     126,
+     700
+    ],
+    [
+     126,
+     560
+    ],
+    [
+     128,
+     555
+    ],
+    [
+     133,
+     553
+    ],
+    [
+     159.8,
+     553
+    ],
+    [
+     159.8,
+     708.8
+    ]
+   ]
+  },
+  {
+   "use": "public building",
+   "ring": [
+    [
+     159.8,
+     708.8
+    ],
+    [
+     159.8,
+     553
+    ],
+    [
+     384.2,
+     553
+    ],
+    [
+     384.2,
+     668.6
+    ],
+    [
+     352.8,
+     700
+    ],
+    [
+     168.3,
+     708.4
+    ]
+   ]
+  },
+  {
+   "use": "public space",
+   "ring": [
+    [
+     104,
+     537
+    ],
+    [
+     104,
+     274.3
+    ],
+    [
+     156.1,
+     274.3
+    ],
+    [
+     156.1,
+     537
+    ]
+   ]
+  },
+  {
+   "use": "public building",
+   "ring": [
+    [
+     156.1,
+     537
+    ],
+    [
+     156.1,
+     341.3
+    ],
+    [
+     239.8,
+     341.3
+    ],
+    [
+     239.8,
+     505.6
+    ],
+    [
+     235,
+     521
+    ],
+    [
+     224,
+     532
+    ],
+    [
+     210,
+     537
+    ]
+   ]
+  },
+  {
+   "use": "commercial",
+   "ring": [
+    [
+     156.1,
+     341.3
+    ],
+    [
+     156.1,
+     274.3
+    ],
+    [
+     235,
+     274.3
+    ],
+    [
+     239.8,
+     278.5
+    ],
+    [
+     239.8,
+     341.3
+    ]
+   ]
+  },
+  {
+   "use": "public building",
+   "ring": [
+    [
+     255.7,
+     542.5
+    ],
+    [
+     255.7,
+     356
+    ],
+    [
+     384.2,
+     356
+    ],
+    [
+     384.2,
+     420.6
+    ],
+    [
+     324.1,
+     420.6
+    ],
+    [
+     324.1,
+     542.5
+    ]
+   ]
+  },
+  {
+   "use": "institutional",
+   "ring": [
+    [
+     324.1,
+     542.5
+    ],
+    [
+     324.1,
+     420.6
+    ],
+    [
+     384.2,
+     420.6
+    ],
+    [
+     384.2,
+     542.5
+    ]
+   ]
+  },
+  {
+   "use": "reserved",
+   "ring": [
+    [
+     255.7,
+     347.8
+    ],
+    [
+     255.7,
+     150.5
+    ],
+    [
+     369.5,
+     150.5
+    ],
+    [
+     384.2,
+     165.2
+    ],
+    [
+     384.2,
+     347.8
+    ]
+   ]
+  }
+ ],
+ "skip_zones": [
+  "rule",
+  "grid",
+  "dots"
+ ],
+ "rotation": [
+  3
+ ],
+ "rules": {},
+ "notes": "Zones and protected trees only (plus one unnumbered 'Site for SSK', not extracted). The page is stored rotated 90 degrees, so the script's read.png does not line up; coordinates here are unrotated page points. Site ABCD changed from educational to institutional (memo 14.8.2003). Zones traced by hand. Scale 1.458 m/pt from printed 582' and 287' dimensions; position from the V5 bend, checked against the V3/V4 junction (about 10 m) (run with work/tmp/b6/run_fixed.py 32-C). Protected trees are drawn as hatched blobs; the script's read_trees turns them into fan shapes, so run_fixed.py fills the hatching instead."
+}

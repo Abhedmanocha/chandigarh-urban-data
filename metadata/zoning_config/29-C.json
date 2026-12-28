@@ -1,0 +1,71 @@
+{
+ "file": "data/raw/zoning/ZPSector29c.pdf",
+ "sector": "29",
+ "drawing_no": "75",
+ "dated": null,
+ "frame": [
+  39,
+  51,
+  681,
+  335
+ ],
+ "build_colors": [
+  [
+   0,
+   0,
+   1
+  ]
+ ],
+ "number_size": [
+  3,
+  3.8
+ ],
+ "min_area": 30,
+ "max_area": 600,
+ "rotation": [
+  2
+ ],
+ "scale_range": [
+  0.96,
+  0.99
+ ],
+ "near": [
+  76.79087,
+  30.70866,
+  12
+ ],
+ "labels": [
+  [
+   289,
+   192,
+   "2123"
+  ]
+ ],
+ "zone_polys": [
+  {
+   "use": "reserved",
+   "ring": [
+    [
+     325,
+     73
+    ],
+    [
+     386.6,
+     73
+    ],
+    [
+     386.6,
+     105
+    ],
+    [
+     383,
+     111.6
+    ],
+    [
+     325,
+     111.6
+    ]
+   ]
+  }
+ ]
+}

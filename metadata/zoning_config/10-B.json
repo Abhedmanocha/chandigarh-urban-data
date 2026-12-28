@@ -1,0 +1,55 @@
+{
+ "file": "data/raw/zoning/ZPSector10b.pdf",
+ "sector": "10",
+ "drawing_no": "11",
+ "dated": "1953-04-06",
+ "frame": [
+  43.953988590666796,
+  36.47245861778734,
+  706.0693911904985,
+  460.5816889553914
+ ],
+ "build_colors": [],
+ "need_number": true,
+ "rotation": [
+  2
+ ],
+ "near": [
+  76.7912,
+  30.75393,
+  60
+ ],
+ "rule_colors": [
+  [
+   0.87,
+   0.54,
+   0.43
+  ]
+ ],
+ "number_size": [
+  1.3,
+  1.5
+ ],
+ "plot_ext": 3,
+ "scale_range": [
+  1.22,
+  1.29
+ ],
+ "skip_zones": [
+  "rule"
+ ],
+ "rules": {
+  "max_height_ft": 35,
+  "max_storeys": 2,
+  "single_storey_portion_max_height_ft": 15.75,
+  "coverage": "50% of first 250 sq yd; 33% of next 250; 25% of area above 500 sq yd",
+  "barsati": "max 50% of covered ground floor area, 9 ft 9 in high"
+ },
+ "notes": "Only postal numbers 11-21 (odd) are printed; no plot numbers. Building zone equals plot outline. Area at the Street A end refers to another drawing (no. 18, job 20). Road point 9 planting is included in public space. Too few plots for a street fit to fix position alone: search centred from the printed road point at the sector's east corner.",
+ "drop_zones": [
+  [
+   99,
+   85
+  ]
+ ]
+}

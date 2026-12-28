@@ -1,0 +1,193 @@
+{
+ "file": "data/raw/zoning/zp_32B.pdf",
+ "sector": "32",
+ "drawing_no": "15",
+ "dated": "1975-02-24",
+ "frame": [
+  57,
+  135,
+  440,
+  745
+ ],
+ "zone_polys": [
+  {
+   "use": "public space",
+   "ring": [
+    [
+     137,
+     712
+    ],
+    [
+     137,
+     433
+    ],
+    [
+     156.7,
+     433
+    ],
+    [
+     156.7,
+     624
+    ],
+    [
+     183.8,
+     624
+    ],
+    [
+     183.8,
+     712
+    ]
+   ]
+  },
+  {
+   "use": "reserved",
+   "ring": [
+    [
+     183.8,
+     712
+    ],
+    [
+     183.8,
+     624
+    ],
+    [
+     247.4,
+     624
+    ],
+    [
+     247.4,
+     706
+    ],
+    [
+     241,
+     712
+    ]
+   ]
+  },
+  {
+   "use": "public building",
+   "ring": [
+    [
+     156.7,
+     624
+    ],
+    [
+     156.7,
+     433
+    ],
+    [
+     208,
+     433
+    ],
+    [
+     222,
+     436
+    ],
+    [
+     234,
+     444
+    ],
+    [
+     243,
+     457
+    ],
+    [
+     247.4,
+     472
+    ],
+    [
+     247.4,
+     624
+    ]
+   ]
+  },
+  {
+   "use": "public space",
+   "ring": [
+    [
+     102,
+     414.4
+    ],
+    [
+     98.5,
+     413
+    ],
+    [
+     97.1,
+     409.4
+    ],
+    [
+     97.1,
+     191
+    ],
+    [
+     139.2,
+     189
+    ],
+    [
+     139.2,
+     414.4
+    ]
+   ]
+  },
+  {
+   "use": "reserved",
+   "ring": [
+    [
+     139.2,
+     414.4
+    ],
+    [
+     139.2,
+     189
+    ],
+    [
+     370,
+     178.2
+    ],
+    [
+     378,
+     181
+    ],
+    [
+     415,
+     221
+    ],
+    [
+     417.3,
+     229
+    ],
+    [
+     417.3,
+     531.3
+    ],
+    [
+     388,
+     560.8
+    ],
+    [
+     271.4,
+     560.8
+    ],
+    [
+     266.5,
+     555.8
+    ],
+    [
+     266.5,
+     414.4
+    ]
+   ]
+  }
+ ],
+ "skip_zones": [
+  "rule",
+  "grid",
+  "dots"
+ ],
+ "rotation": [
+  3
+ ],
+ "rules": {},
+ "notes": "Zones and protected trees only (no numbered plots). The page is stored rotated 90 degrees, so the script's read.png does not line up with the drawing; coordinates in this config are unrotated page points. Zones traced by hand from the red boundary lines. 'Reserved for public building' area and the other diagonal hatch are reserved. Placement: scale about 1.22 m/pt and position from the V3/V4/V2 road centrelines (run with work/tmp/b6/run_fixed.py 32-B). Protected trees are drawn as hatched blobs; the script's read_trees turns them into fan shapes, so run_fixed.py fills the hatching instead."
+}

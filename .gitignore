@@ -5,3 +5,6 @@ data/raw/master-plan-2031/*.pdf
 data/raw/zoning/*.pdf
 data/raw/osm/*.json
 data/raw/microsoft-roads/
+work/
+data/raw/architectural-control/*.pdf
+data/raw/overture/buildings_chandigarh.parquet

@@ -1,0 +1,15 @@
+{
+ "file": "data/raw/zoning/ZPSector22b.pdf",
+ "sector": "22",
+ "drawing_no": "54",
+ "dated": "1953-02-27",
+ "number_size": [
+  2.2,
+  3
+ ],
+ "postal_size": [
+  1,
+  2.2
+ ],
+ "min_area": 30
+}

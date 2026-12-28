@@ -1,0 +1,317 @@
+{
+ "file": "data/raw/zoning/ZPSector23a.pdf",
+ "sector": "23",
+ "frame": [
+  300,
+  120,
+  2000,
+  980
+ ],
+ "trees": false,
+ "drawing_no": "101",
+ "dated": "2018-06-18",
+ "rules": {
+  "max_height_ft": 35,
+  "max_storeys": 3,
+  "coverage": "one kanal: 50%",
+  "far": "up to 500 sq yd: 1.50; above 500 sq yd: 1.25 (handwritten amendment approved 2018-07-31)"
+ },
+ "notes": "Scanned sheet, plots entered by eye. Revised plan (job 12), supersedes drg 98 dated 2017-10-04. Only plots 100-111 are on this sheet. Govt Housing blocks entered as group housing; school and yoga centre as public building; cactus garden has no drawn boundary and is not entered. Date and drg number are handwritten. A single row cannot be fitted automatically: near and scale_range were set from the spacing of the sheet roads against OSM streets and the printed frontages.",
+ "rows": [
+  {
+   "corners": [
+    [
+     919.4,
+     386.6
+    ],
+    [
+     1480.3,
+     386.6
+    ],
+    [
+     1480.3,
+     468.9
+    ],
+    [
+     919.4,
+     468.9
+    ]
+   ],
+   "widths": [
+    64.5,
+    49.5,
+    49.5,
+    49.5,
+    49.5,
+    49.5,
+    49.5,
+    49.5,
+    49.5,
+    49.5,
+    49.5,
+    64.5
+   ],
+   "numbers": [
+    111,
+    110,
+    109,
+    108,
+    107,
+    106,
+    105,
+    104,
+    103,
+    102,
+    101,
+    100
+   ],
+   "depth": [
+    19.5,
+    52,
+    19.5
+   ]
+  }
+ ],
+ "zone_polys": [
+  {
+   "use": "group housing",
+   "name": "GOVT. HOUSING",
+   "ring": [
+    [
+     919.4,
+     303.8
+    ],
+    [
+     1480.6,
+     303.8
+    ],
+    [
+     1480.6,
+     385.6
+    ],
+    [
+     919.4,
+     385.6
+    ]
+   ]
+  },
+  {
+   "use": "group housing",
+   "name": "GOVT. HOUSING",
+   "ring": [
+    [
+     918.8,
+     538.1
+    ],
+    [
+     985.6,
+     538.1
+    ],
+    [
+     985.6,
+     813.1
+    ],
+    [
+     918.8,
+     813.1
+    ]
+   ]
+  },
+  {
+   "use": "group housing",
+   "name": "GOVT. HOUSING",
+   "ring": [
+    [
+     990.6,
+     538.1
+    ],
+    [
+     1059.4,
+     538.1
+    ],
+    [
+     1059.4,
+     661.2
+    ],
+    [
+     990.6,
+     661.2
+    ]
+   ]
+  },
+  {
+   "use": "group housing",
+   "name": "GOVT. HOUSING",
+   "ring": [
+    [
+     990.6,
+     665.6
+    ],
+    [
+     1059.4,
+     665.6
+    ],
+    [
+     1059.4,
+     813.1
+    ],
+    [
+     990.6,
+     813.1
+    ]
+   ]
+  },
+  {
+   "use": "group housing",
+   "name": "GOVT. HOUSING",
+   "ring": [
+    [
+     1093.1,
+     538.8
+    ],
+    [
+     1495.6,
+     538.8
+    ],
+    [
+     1495.6,
+     603.1
+    ],
+    [
+     1093.1,
+     603.1
+    ]
+   ]
+  },
+  {
+   "use": "group housing",
+   "name": "GOVT. HOUSING",
+   "ring": [
+    [
+     1093.1,
+     603.1
+    ],
+    [
+     1495.6,
+     603.1
+    ],
+    [
+     1495.6,
+     666.2
+    ],
+    [
+     1093.1,
+     666.2
+    ]
+   ]
+  },
+  {
+   "use": "group housing",
+   "name": "GOVT. HOUSING",
+   "ring": [
+    [
+     1093.1,
+     687.5
+    ],
+    [
+     1495.6,
+     687.5
+    ],
+    [
+     1495.6,
+     750.6
+    ],
+    [
+     1093.1,
+     750.6
+    ]
+   ]
+  },
+  {
+   "use": "group housing",
+   "name": "GOVT. HOUSING",
+   "ring": [
+    [
+     1093.1,
+     750.6
+    ],
+    [
+     1495.6,
+     750.6
+    ],
+    [
+     1495.6,
+     813.1
+    ],
+    [
+     1093.1,
+     813.1
+    ]
+   ]
+  },
+  {
+   "use": "public building",
+   "name": "SCHOOL",
+   "ring": [
+    [
+     1092.5,
+     834.4
+    ],
+    [
+     1495.6,
+     834.4
+    ],
+    [
+     1553.8,
+     926.9
+    ],
+    [
+     1092.5,
+     926.9
+    ]
+   ]
+  },
+  {
+   "use": "public building",
+   "name": "YOGA CENTRE",
+   "ring": [
+    [
+     1525.0,
+     295.6
+    ],
+    [
+     1566.2,
+     302.5
+    ],
+    [
+     1610.0,
+     316.2
+    ],
+    [
+     1650.0,
+     333.1
+    ],
+    [
+     1649.4,
+     646.9
+    ],
+    [
+     1524.4,
+     646.9
+    ]
+   ]
+  }
+ ],
+ "rotation": [
+  0
+ ],
+ "near": [
+  76.764724,
+  30.742112,
+  3
+ ],
+ "scale_range": [
+  0.338,
+  0.34
+ ]
+}

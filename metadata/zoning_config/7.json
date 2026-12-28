@@ -1,0 +1,127 @@
+{
+ "file": "data/raw/zoning/ZPSector7.pdf",
+ "sector": "7",
+ "drawing_no": "42",
+ "dated": "1957-04-16",
+ "rotation": [
+  3
+ ],
+ "frame": [
+  108,
+  36,
+  668,
+  372
+ ],
+ "build_colors": [],
+ "number_size": [
+  2.1,
+  2.5
+ ],
+ "min_area": 30,
+ "max_area": 4000,
+ "min_side": 3,
+ "scale_range": [
+  0.85,
+  1.45
+ ],
+ "drop": [
+  [
+   420,
+   340
+  ]
+ ],
+ "rule_colors": [
+  [
+   1,
+   0,
+   1
+  ]
+ ],
+ "zone_polys": [
+  {
+   "use": "reserved",
+   "ring": [
+    [
+     400.6,
+     63.6
+    ],
+    [
+     665,
+     63.6
+    ],
+    [
+     665,
+     281
+    ],
+    [
+     449,
+     292
+    ],
+    [
+     449,
+     198
+    ],
+    [
+     400.6,
+     198
+    ]
+   ]
+  },
+  {
+   "use": "reserved",
+   "ring": [
+    [
+     108,
+     63.6
+    ],
+    [
+     156,
+     63.6
+    ],
+    [
+     156,
+     95
+    ],
+    [
+     108,
+     95
+    ]
+   ]
+  },
+  {
+   "use": "public building",
+   "ring": [
+    [
+     404,
+     242
+    ],
+    [
+     449,
+     242
+    ],
+    [
+     449,
+     279
+    ],
+    [
+     404,
+     281
+    ]
+   ]
+  }
+ ],
+ "skip_zones": [
+  "grid"
+ ],
+ "rules": {
+  "max_height_ft": 35,
+  "max_storeys": 2,
+  "coverage": "50% of first 250 sq yd; 33% of next 250 sq yd; 25% of area in excess of 500 sq yd"
+ },
+ "notes": "Height is exclusive of barsati; single-storey portions 15'-9\". Coverage includes ancillary buildings. This sheet is sub-sector 7-C only. Numbers restart per street; plot_no is the number in the front strip. Central Government reserved area, the top-left reserved block and the public building square traced by eye. A note says the public space strip between the commercial belts is to be used for commercial purpose (1977). Orange-dotted strips beside street B not captured.",
+ "near": [
+  76.80008,
+  30.73495,
+  180
+ ]
+}

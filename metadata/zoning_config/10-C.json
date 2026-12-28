@@ -1,0 +1,106 @@
+{
+ "file": "data/raw/zoning/ZPSector10c.pdf",
+ "sector": "10",
+ "drawing_no": "12",
+ "dated": "1953-04-06",
+ "frame": [
+  85.56999906480875,
+  40.680819227532034,
+  671.4673150659311,
+  441.8778640231928
+ ],
+ "number_size": [
+  2.3,
+  2.5
+ ],
+ "build_colors": [],
+ "rotation": [
+  2
+ ],
+ "near": [
+  76.78793,
+  30.75197,
+  50
+ ],
+ "scale_range": [
+  1.22,
+  1.29
+ ],
+ "zone_polys": [
+  {
+   "use": "institutional",
+   "ring": [
+    [
+     251.1,
+     139.3
+    ],
+    [
+     572.3,
+     139.3
+    ],
+    [
+     579.8,
+     146.8
+    ],
+    [
+     579.8,
+     382.5
+    ],
+    [
+     570.5,
+     382.5
+    ],
+    [
+     533.1,
+     386.2
+    ],
+    [
+     495.7,
+     393.7
+    ],
+    [
+     467.6,
+     402.1
+    ],
+    [
+     444.2,
+     407.7
+    ],
+    [
+     411.5,
+     411.0
+    ],
+    [
+     383.4,
+     409.1
+    ],
+    [
+     350.7,
+     401.2
+    ],
+    [
+     322.6,
+     395.6
+    ],
+    [
+     251.1,
+     395.1
+    ]
+   ]
+  }
+ ],
+ "rules": {
+  "max_height_ft": 35,
+  "max_storeys": 2,
+  "single_storey_portion_max_height_ft": 15.75,
+  "coverage": "50% of first 250 sq yd; 33% of next 250; 25% of area above 500 sq yd",
+  "barsati": "max 50% of covered ground floor area, 9 ft 9 in high"
+ },
+ "notes": "Four plots, house numbers 25-28; building zone equals plot outline. Cultural zone traced by hand and recorded as institutional. Road point 19 planting is included in public space. Too few plots for a street fit to fix position alone: search centred from the printed road point at the sector's south corner; expect about 20 m uncertainty.",
+ "drop_zones": [
+  [
+   607,
+   97
+  ]
+ ]
+}

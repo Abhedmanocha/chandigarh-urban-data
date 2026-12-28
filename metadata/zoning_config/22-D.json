@@ -1,0 +1,36 @@
+{
+ "file": "data/raw/zoning/ZPSector22d.pdf",
+ "sector": "22",
+ "drawing_no": "56",
+ "dated": "1953-02-25",
+ "number_size": [
+  2.2,
+  3
+ ],
+ "postal_size": [
+  1,
+  2.2
+ ],
+ "min_area": 30,
+ "frame": [
+  42,
+  53,
+  677,
+  356
+ ],
+ "plot_ext": 1.3,
+ "rules": {
+  "max_height_ft": 35,
+  "max_storeys": 2,
+  "coverage": "50% of first 250 sq yd or under; 33% of next 250 sq yd or part thereof"
+ },
+ "rotation": [
+  3
+ ],
+ "near": [
+  76.76548,
+  30.73236,
+  90
+ ],
+ "notes": "Plots 1-104 complete. Commercial (commercial-cum-residential) band along V2 read from hatching. Housing Groups D and E (government construction) are unhatched outlines and not mapped as zones. Position pinned with near (V2/V3 centre lines and Junction 33); street fit alone saturates for several shifts."
+}

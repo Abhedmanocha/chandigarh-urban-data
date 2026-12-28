@@ -1,0 +1,13 @@
+{
+ "sheet": "17",
+ "source": "https://chandigarh.gov.in/files/documents/job-501-1A-6.pdf",
+ "drawing": "job 501, layout plan (drawing 6)",
+ "m_per_point": 3.8545,
+ "scale_printed_ft_per_inch": 160,
+ "street_points": 1487,
+ "street_points_inside_blocks_pct": 3.8,
+ "score": 3.598,
+ "runner_up": null,
+ "blocks": 64,
+ "blocks_covered_by_footprints_pct": 71
+}
