@@ -1,0 +1,6 @@
+geopandas
+pymupdf
+requests
+pandas
+pyarrow
+matplotlib
