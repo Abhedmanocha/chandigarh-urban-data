@@ -3,3 +3,5 @@ __pycache__/
 .DS_Store
 data/raw/master-plan-2031/*.pdf
 data/raw/zoning/*.pdf
+data/raw/osm/*.json
+metadata/manifest.csv

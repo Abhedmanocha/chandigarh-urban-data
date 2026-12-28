@@ -4,3 +4,5 @@ requests
 pandas
 pyarrow
 matplotlib
+truststore
+duckdb

@@ -6,21 +6,22 @@ Failures are kept in the manifest so gaps stay visible.
 import csv, datetime, hashlib, html, re, time
 from pathlib import Path
 import requests
+import truststore
+
+truststore.inject_into_ssl()  # chandigarh.gov.in needs the system certificate store
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data/raw"
 S = requests.Session()
 S.headers["User-Agent"] = "open-data-research/1.0"  # Overpass rejects browser-like agents
-WAYBACK = "https://web.archive.org/web/2021id_/http://chandigarh.gov.in/cmp2031/"
-CHAPTERS = """annexures chd2031 commercial demography dev-control disaster ecology
-existing-landuse front-cover heritage housing index industrial-area land-use manimajra
-mp-area open-space physical-infra physical-setting pockets preamble regional rites
-social-infra sustain traffic villages""".split()
 GEO = "https://raw.githubusercontent.com/yashveeeeeeer/india-geodata/HEAD/data/urban/municipal-boundaries/chandigarh/"
-BBOX = "30.64,76.66,30.82,76.88"
+# Overpass times out on one large query, so ask for a 3 x 3 grid covering the UT.
+LAT = [30.65, 30.70, 30.75, 30.81]
+LON = [76.67, 76.74, 76.80, 76.87]
+TILES = [f"{LAT[i]},{LON[j]},{LAT[i+1]},{LON[j+1]}" for i in range(3) for j in range(3)]
 OSM = {
-    "highways": f'way["highway"]({BBOX});',
-    "landuse": f'(way["landuse"]({BBOX});relation["landuse"]({BBOX});way["leisure"~"park|garden|nature_reserve|golf_course"]({BBOX});relation["leisure"~"park|garden|nature_reserve|golf_course"]({BBOX}););',
+    "highways": 'way["highway"](B);',
+    "landuse": '(way["landuse"](B);relation["landuse"](B);way["leisure"~"park|garden|nature_reserve|golf_course"](B);relation["leisure"~"park|garden|nature_reserve|golf_course"](B););',
 }
 rows = []
 
@@ -59,8 +60,20 @@ def fetch(url, path, title, group, magic=None, data=None):
 for f in ["Chandigarh_Boundary.geojson", "Chandigarh_Sectors.geojson", "Chandigarh_Wards.geojson", "Readme.md"]:
     fetch(GEO + f, RAW / "boundaries" / f, f, "boundaries")
 for name, q in OSM.items():
-    fetch("https://overpass-api.de/api/interpreter", RAW / f"osm/{name}.json", f"OSM {name}", "osm",
-          magic=b"{", data={"data": f"[out:json][timeout:200];{q}out body geom;"})
+    for k, tile in enumerate(TILES):
+        query = f"[out:json][timeout:100];{q.replace('(B)', '(' + tile + ')')}out body geom;"
+        fetch("https://overpass-api.de/api/interpreter", RAW / f"osm/{name}-{k}.json", f"OSM {name} tile {tile}",
+              "osm", magic=b"{", data={"data": query})
+NUIS = "https://github.com/yashveeeeeeer/india-geodata/releases/download/infra/urban-roads/Bhuvan_NUIS_Urban_Roads.parquet"
+nuis = RAW / "bhuvan-nuis/roads.parquet"
+if not nuis.exists():  # read only the Chandigarh rows out of the 66 MB national file
+    import duckdb
+    nuis.parent.mkdir(exist_ok=True)
+    db = duckdb.connect()
+    db.execute("install httpfs; load httpfs; install spatial; load spatial")
+    db.execute(f"""copy (select * exclude(bbox) from '{NUIS}' where bbox.xmin<{LON[-1]} and bbox.xmax>{LON[0]}
+                   and bbox.ymin<{LAT[-1]} and bbox.ymax>{LAT[0]}) to '{nuis}' (format parquet)""")
+record(nuis, "Bhuvan NUIS roads, Chandigarh extract", NUIS, "bhuvan-nuis", "ok")
 page = RAW / "web/zoning-plans.html"
 fetch("https://chandigarh.gov.in/zoning-plans", page, "Zoning plans index", "web")
 seen = set()
@@ -69,8 +82,11 @@ for url, label in re.findall(r'<a[^>]*href="([^"]*files/documents/[^"]*\.pdf)"[^
         seen.add(url)
         title = re.sub(r"\s+", " ", re.sub("<.*?>", " ", html.unescape(label))).strip()
         fetch(url, RAW / "zoning" / url.rsplit("/", 1)[1], title, "zoning", b"%PDF")
-for c in CHAPTERS:
-    fetch(WAYBACK + c + ".pdf", RAW / f"master-plan-2031/{c}.pdf", f"CMP-2031: {c}", "master-plan-2031", b"%PDF")
+# The live site no longer serves these chapters, so use pinned Internet Archive captures.
+for c in csv.DictReader(open(ROOT / "metadata/cmp2031_captures.csv")):
+    f = c["url"].rsplit("/", 1)[1]
+    fetch(f"https://web.archive.org/web/{c['capture']}id_/{c['url']}", RAW / "master-plan-2031" / f,
+          f"CMP-2031: {f[:-4]}", "master-plan-2031", b"%PDF")
 
 (ROOT / "metadata").mkdir(exist_ok=True)
 with open(ROOT / "metadata/manifest.csv", "w", newline="") as f:
