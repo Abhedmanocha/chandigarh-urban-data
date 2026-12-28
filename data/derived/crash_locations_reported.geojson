@@ -1,0 +1,14 @@
+{
+"type": "FeatureCollection",
+"name": "crash_locations_reported",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"xy_coordinate_resolution": 1e-05,
+"features": [
+{ "type": "Feature", "properties": { "place": "Kalagram, Madhya Marg", "deaths": 5, "fatal_or_serious_crashes": null, "source": "The Tribune, 22 Feb 2026 (official data, 2023-2025)", "track_pct_of_main_road_within_400m": 0.0, "nearest_track_m": 1657.0 }, "geometry": { "type": "Point", "coordinates": [ 76.82623, 30.71009 ] } },
+{ "type": "Feature", "properties": { "place": "Housing Board light point, Madhya Marg", "deaths": 5, "fatal_or_serious_crashes": null, "source": "The Tribune, 22 Feb 2026 (official data, 2023-2025)", "track_pct_of_main_road_within_400m": 0.0, "nearest_track_m": 2694.0 }, "geometry": { "type": "Point", "coordinates": [ 76.83741, 30.70823 ] } },
+{ "type": "Feature", "properties": { "place": "Kalagram light point", "deaths": 10, "fatal_or_serious_crashes": null, "source": "The Tribune, 7 Jan 2017 (three years to 2016)", "track_pct_of_main_road_within_400m": 0.0, "nearest_track_m": 1657.0 }, "geometry": { "type": "Point", "coordinates": [ 76.82623, 30.71009 ] } },
+{ "type": "Feature", "properties": { "place": "Sector 45/46/49/50 light point", "deaths": 8, "fatal_or_serious_crashes": null, "source": "The Tribune, 7 Jan 2017 (three years to 2016)", "track_pct_of_main_road_within_400m": 61.0, "nearest_track_m": 8.0 }, "geometry": { "type": "Point", "coordinates": [ 76.75599, 30.70061 ] } },
+{ "type": "Feature", "properties": { "place": "Sector 46/47/48/49 light point", "deaths": 6, "fatal_or_serious_crashes": null, "source": "The Tribune, 7 Jan 2017 (three years to 2016)", "track_pct_of_main_road_within_400m": 75.0, "nearest_track_m": 28.0 }, "geometry": { "type": "Point", "coordinates": [ 76.76116, 30.69498 ] } },
+{ "type": "Feature", "properties": { "place": "Housing Board light point", "deaths": 6, "fatal_or_serious_crashes": null, "source": "The Tribune, 7 Jan 2017 (three years to 2016)", "track_pct_of_main_road_within_400m": 0.0, "nearest_track_m": 2694.0 }, "geometry": { "type": "Point", "coordinates": [ 76.83741, 30.70823 ] } }
+]
+}

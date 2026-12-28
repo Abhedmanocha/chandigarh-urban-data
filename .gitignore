@@ -8,3 +8,4 @@ data/raw/microsoft-roads/
 work/
 data/raw/architectural-control/*.pdf
 data/raw/overture/buildings_chandigarh.parquet
+data/raw/satellite/
