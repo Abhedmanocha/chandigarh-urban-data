@@ -170,4 +170,4 @@ m = m[m.file != BUILDINGS]
 m.loc[len(m) + 1] = ["overture", f"Building footprints around Sector 22, release {RELEASE}", BUILDINGS,
     f"s3://overturemaps-us-west-2/release/{RELEASE}/theme=buildings/type=building/", "ok", str(len(raw)), hashlib.sha256(raw).hexdigest(),
     datetime.date.fromtimestamp(os.path.getmtime(BUILDINGS)).isoformat()]
-m.to_csv("metadata/manifest.csv", index=False)
+m.to_csv("metadata/manifest.csv", index=False, lineterminator="\r\n")
