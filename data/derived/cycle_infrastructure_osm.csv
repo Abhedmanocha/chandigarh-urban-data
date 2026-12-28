@@ -56,11 +56,11 @@ osm_id,road_name,on_highway,side,kind,sector,v_class,length_m
 1216188983,Purv Marg,secondary,left,shared_lane,,V2,642.2
 1213999485,Purv Marg,secondary,left,shared_lane,,V2,9.3
 1216188988,Purv Marg,secondary,left,shared_lane,29,V2,103.7
-1131095340,Udyog Path,secondary,left,track,28,V3,321.9
-129553505,Udyog Path,secondary,left,track,29,V3,358.2
-1043817957,Udyog Path,secondary,left,shared_lane,29,V3,44.2
-129553509,Udyog Path,secondary,left,track,28,V3,366.2
-1043817956,Udyog Path,secondary,left,track,29,V3,288.5
+1131095340,Udyog Path,secondary,left,track,28,V2,321.9
+129553505,Udyog Path,secondary,left,track,29,V2,358.2
+1043817957,Udyog Path,secondary,left,shared_lane,29,V2,44.2
+129553509,Udyog Path,secondary,left,track,28,V2,366.2
+1043817956,Udyog Path,secondary,left,track,29,V2,288.5
 129573759,Madhya Marg,secondary,left,lane,26E,V2,125.4
 1213994971,,secondary,left,lane,Manimajra,V3,689.6
 129553461,,secondary,left,track,29,V3,23.7
@@ -74,7 +74,7 @@ osm_id,road_name,on_highway,side,kind,sector,v_class,length_m
 1043823252,Chandi Path,secondary,left,lane,28,V3,75.9
 129573743,Chandi Path,secondary,left,track,27,V3,603.8
 1043823251,Chandi Path,secondary,left,track,28,V3,527.5
-1043817970,Udyog Path,secondary,left,track,27,V3,362.3
+1043817970,Udyog Path,secondary,left,track,27,V2,362.3
 1337686073,,cycleway,separate way,track,27,,345.7
 1216265438,Chandi Path,secondary,left,lane,28,V3,67.4
 1043823250,Chandi Path,secondary,left,lane,27,V3,76.0
@@ -187,11 +187,11 @@ osm_id,road_name,on_highway,side,kind,sector,v_class,length_m
 1215055467,Sarovar Path,secondary,left,track,21,V3,71.7
 129464026,Dakshin Marg,secondary,left,lane,34,V2,735.1
 1216801261,Dakshin Marg,secondary,left,track,21,V2,616.4
-129553508,Udyog Path,secondary,left,track,30,V3,749.9
-1043817971,Udyog Path,secondary,left,lane,27,V3,52.5
+129553508,Udyog Path,secondary,left,track,30,V2,749.9
+1043817971,Udyog Path,secondary,left,lane,27,V2,52.5
 1061964644,Sukhna Path,secondary,left,track,30,V3,596.9
 1061964643,Sukhna Path,secondary,left,track,20,V3,593.2
-129553510,Udyog Path,secondary,left,track,27,V3,338.2
+129553510,Udyog Path,secondary,left,track,27,V2,338.2
 1215062631,,secondary,left,track,30,V3,28.4
 1214001334,,secondary,left,track,27,V3,26.3
 1215062632,,secondary,left,track,27,V3,24.4
@@ -200,10 +200,10 @@ osm_id,road_name,on_highway,side,kind,sector,v_class,length_m
 1215094067,,secondary,left,track,20,V3,28.4
 1214001333,,secondary,left,track,19,V3,26.0
 1225419438,,cycleway,separate way,track,19,,26.1
-129553506,Udyog Path,secondary,left,track,20,V3,345.3
+129553506,Udyog Path,secondary,left,track,20,V2,345.3
 1215094066,,secondary,left,track,19,V3,21.9
 129581124,Sukhna Path,secondary,left,track,19,V3,414.8
-129553507,Udyog Path,secondary,left,track,19,V3,749.3
+129553507,Udyog Path,secondary,left,track,19,V2,749.3
 1215033759,Himalaya Marg,secondary,left,track,35,V2,9.2
 129464034,Himalaya Marg,secondary,left,track,35,V2,107.9
 129464031,Himalaya Marg,secondary,left,track,34,V2,653.4
@@ -223,13 +223,13 @@ osm_id,road_name,on_highway,side,kind,sector,v_class,length_m
 1215055464,Himalaya Marg,secondary,left,lane,22,V2,47.9
 1061964632,Himalaya Marg,secondary,left,lane,21,V2,8.8
 1062538286,Himalaya Marg,secondary,left,lane,21,V2,58.2
-129545137,Udyog Path,secondary,left,track,21,V3,369.8
-129545136,Udyog Path,secondary,left,track,18,V3,698.0
+129545137,Udyog Path,secondary,left,track,21,V2,369.8
+129545136,Udyog Path,secondary,left,track,18,V2,698.0
 129464030,Himalaya Marg,secondary,left,lane,22,V2,604.1
 129464032,Himalaya Marg,secondary,left,track,21,V2,538.0
-574304986,Udyog Path,secondary,left,track,21,V3,327.4
+574304986,Udyog Path,secondary,left,track,21,V2,327.4
 129545128,,secondary_link,left,lane,21,V3,100.2
-1031897148,Udyog Path,secondary,left,lane,21,V3,50.5
+1031897148,Udyog Path,secondary,left,lane,21,V2,50.5
 1061964633,Himalaya Marg,secondary,left,track,21,V2,40.7
 1275179467,Himalaya Marg,secondary,left,track,18,V2,87.4
 744823799,,cycleway,separate way,track,18,,154.5
@@ -252,16 +252,16 @@ osm_id,road_name,on_highway,side,kind,sector,v_class,length_m
 129473781,,secondary_link,left,track,23,V3,96.8
 1061752409,Dakshin Marg,secondary,left,lane,23,V2,105.1
 1061964635,Himalaya Marg,secondary,left,track,22,V2,39.9
-1213766508,Udyog Path,secondary,left,track,17,V3,50.6
+1213766508,Udyog Path,secondary,left,track,17,V2,50.6
 129545112,,secondary_link,left,track,17,V3,100.0
-1215055462,Udyog Path,secondary,left,track,17,V3,8.3
+1215055462,Udyog Path,secondary,left,track,17,V2,8.3
 129545118,,secondary_link,left,track,18,V3,101.1
 1031897150,Himalaya Marg,secondary,left,track,17,V2,49.4
 129774412,,residential,left,lane,17,,62.5
 129544979,Himalaya Marg,secondary,left,track,18,V2,537.2
-129545135,Udyog Path,secondary,left,lane,22,V3,369.1
+129545135,Udyog Path,secondary,left,lane,22,V2,369.1
 770273819,,residential,left,track,17,,390.2
-129545138,Udyog Path,secondary,left,track,17,V3,694.0
+129545138,Udyog Path,secondary,left,track,17,V2,694.0
 129473456,Jan Marg,secondary,left,track,22,V2,723.4
 129584355,Sarovar Path,secondary,left,track,19,V3,612.6
 129584356,Sarovar Path,secondary,left,track,18,V3,611.2
@@ -320,7 +320,6 @@ osm_id,road_name,on_highway,side,kind,sector,v_class,length_m
 1229469102,Sarovar Path,secondary,left,track,45,V3,13.9
 1061502789,Sarovar Path,secondary,left,track,45,V3,512.2
 1215011340,Sarovar Path,secondary,left,track,44,V3,442.4
-1061502793,Sarovar Path,secondary,left,track,45,V3,0.9
 1229469104,,trunk,left,track,44,V3,51.4
 1289333124,,tertiary,left,lane,44,,176.4
 491250481,,tertiary,left,lane,44,,301.3
@@ -506,9 +505,9 @@ osm_id,road_name,on_highway,side,kind,sector,v_class,length_m
 1030701177,Uttar Marg,secondary,left,track,4,V2,325.6
 1030701177,Uttar Marg,secondary,right,lane,4,V2,325.6
 129779685,,service,right,track,1,,359.8
-575407552,Udyog Path,secondary,left,lane,22,V3,379.2
+575407552,Udyog Path,secondary,left,lane,22,V2,379.2
 129774393,,cycleway,separate way,track,17,,234.6
-1215055463,Udyog Path,secondary,left,track,17,V3,50.6
+1215055463,Udyog Path,secondary,left,track,17,V2,50.6
 1215057723,,secondary,left,track,22,V3,37.6
 1213771365,,secondary,left,track,22,V3,35.3
 1061496838,,secondary,left,track,22,V3,58.6
@@ -519,9 +518,9 @@ osm_id,road_name,on_highway,side,kind,sector,v_class,length_m
 1213771364,,secondary,left,track,16,V3,45.0
 129476883,,secondary,left,track,16,V3,49.2
 1213999490,,secondary,left,track,16,V3,38.3
-1061496844,Udyog Path,secondary,left,track,16,V3,38.4
-129476919,Udyog Path,secondary,left,lane,23,V3,184.3
-129777137,Udyog Path,secondary,left,lane,16,V3,151.2
+1061496844,Udyog Path,secondary,left,track,16,V2,38.4
+129476919,Udyog Path,secondary,left,lane,23,V2,184.3
+129777137,Udyog Path,secondary,left,lane,16,V2,151.2
 129720600,Jan Marg,secondary,left,track,16,V2,606.7
 1030704264,Himalaya Marg,secondary,left,lane,8,V2,356.4
 1305872318,,cycleway,separate way,track,9,,10.5
@@ -532,8 +531,8 @@ osm_id,road_name,on_highway,side,kind,sector,v_class,length_m
 1035053137,Jan Marg,secondary,left,track,17,V2,68.1
 1035053139,,secondary,left,track,17,V3,37.5
 491590858,,tertiary,left,shared_lane,17,,56.3
-129777133,Udyog Path,secondary,left,lane,23,V3,37.8
-129777134,Udyog Path,secondary,left,lane,16,V3,37.6
+129777133,Udyog Path,secondary,left,lane,23,V2,37.8
+129777134,Udyog Path,secondary,left,lane,16,V2,37.6
 129774410,,tertiary,left,shared_lane,17,,638.4
 1213771363,Jan Marg,secondary,left,track,16,V2,644.1
 1210937595,,cycleway,separate way,track,9,,1532.7
@@ -690,15 +689,15 @@ osm_id,road_name,on_highway,side,kind,sector,v_class,length_m
 129473897,Vidya Marg,secondary,left,track,37,V3,540.3
 1054331195,Dakshin Marg,secondary,left,track,38,V2,762.8
 129473430,Dakshin Marg,secondary,left,track,25,V2,728.2
-129777135,Udyog Path,secondary,left,track,23,V3,190.0
-129476925,Udyog Path,secondary,left,track,16,V3,190.0
+129777135,Udyog Path,secondary,left,track,23,V2,190.0
+129476925,Udyog Path,secondary,left,track,16,V2,190.0
 1061496840,,secondary,left,track,23,V3,21.2
 129476882,,secondary,left,track,16,V3,19.9
-129476918,Udyog Path,secondary,left,track,23,V3,320.0
-129476913,Udyog Path,secondary,left,track,16,V3,317.5
+129476918,Udyog Path,secondary,left,track,23,V2,320.0
+129476913,Udyog Path,secondary,left,track,16,V2,317.5
 129476929,Udyan Path,secondary,left,track,23,V3,594.9
 129476930,Udyan Path,secondary,left,track,24,V3,590.4
-1046420247,Udyog Path,secondary,left,lane,24,V3,107.4
+1046420247,Udyog Path,secondary,left,lane,24,V2,107.4
 1214001330,,secondary,left,track,16,V3,29.7
 1061496831,,secondary,left,track,23,V3,47.2
 1213999491,,secondary,left,track,16,V3,25.8
@@ -706,10 +705,10 @@ osm_id,road_name,on_highway,side,kind,sector,v_class,length_m
 129476902,,secondary,left,track,15,V3,51.6
 1213999492,,secondary,left,track,15,V3,22.1
 1046420245,Udyan Path,secondary,left,lane,16,V3,55.1
-1061496830,Udyog Path,secondary,left,track,24,V3,28.1
+1061496830,Udyog Path,secondary,left,track,24,V2,28.1
 1046420246,Udyan Path,secondary,left,lane,15,V3,55.4
-575390847,Udyog Path,secondary,left,track,15,V3,393.0
-129476903,Udyog Path,secondary,left,track,24,V3,290.3
+575390847,Udyog Path,secondary,left,track,15,V2,393.0
+129476903,Udyog Path,secondary,left,track,24,V2,290.3
 1214989917,,secondary,left,track,38,V3,28.1
 1215383020,,secondary,left,track,37,V3,23.2
 685150218,,secondary_link,left,track,24,V3,111.0
@@ -724,13 +723,13 @@ osm_id,road_name,on_highway,side,kind,sector,v_class,length_m
 1213766525,Vidya Marg,secondary,left,track,25,V3,535.2
 1054327718,Vidya Marg,secondary,left,lane,24,V3,97.7
 378111920,Vidya Marg,secondary,left,track,25,V3,658.6
-129476917,Udyog Path,secondary,left,track,15,V3,317.3
-575390851,Udyog Path,secondary,left,track,15,V3,272.1
-1061496829,Udyog Path,secondary,left,track,15,V3,19.8
+129476917,Udyog Path,secondary,left,track,15,V2,317.3
+575390851,Udyog Path,secondary,left,track,15,V2,272.1
+1061496829,Udyog Path,secondary,left,track,15,V2,19.8
 734313039,,secondary_link,left,track,24,V3,79.8
-1046420248,Udyog Path,secondary,left,lane,15,V3,34.3
+1046420248,Udyog Path,secondary,left,lane,15,V2,34.3
 1061496828,Vidya Marg,secondary,left,track,24,V3,27.7
-1046420249,Udyog Path,secondary,left,lane,15,V3,44.4
+1046420249,Udyog Path,secondary,left,lane,15,V2,44.4
 129476901,,secondary,left,track,24,V3,56.2
 1213771355,,secondary,left,track,25,V3,23.4
 1213999493,,secondary,left,track,15,V3,22.8
@@ -750,7 +749,7 @@ osm_id,road_name,on_highway,side,kind,sector,v_class,length_m
 1054331200,Dakshin Marg,secondary,left,lane,25W,V2,375.4
 1054184318,Vidya Marg,secondary,left,shared_lane,14,V3,51.4
 1054184318,Vidya Marg,secondary,right,track,14,V3,51.4
-1054184609,Udyog Path,tertiary,right,shared_lane,25W,,22.5
+1054184609,Udyog Path,tertiary,right,shared_lane,25W,V2,22.5
 129476928,,secondary,left,track,25W,V3,1266.0
 1054327720,Pashchim Marg,secondary,left,track,25,V3,681.8
-129476916,Udyog Path,tertiary,right,track,25W,,510.3
+129476916,Udyog Path,tertiary,right,track,25W,V2,510.3

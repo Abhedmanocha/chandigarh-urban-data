@@ -1,0 +1,49 @@
+area,land_use,acres
+"Phase I (Sectors 1-30, Industrial Area I, lake, golf)",residential,4012.7
+"Phase I (Sectors 1-30, Industrial Area I, lake, golf)",commercial,444.49
+"Phase I (Sectors 1-30, Industrial Area I, lake, golf)",transport,747.95
+"Phase I (Sectors 1-30, Industrial Area I, lake, golf)",industrial_it,516.74
+"Phase I (Sectors 1-30, Industrial Area I, lake, golf)",public_semi_public,1812.92
+"Phase I (Sectors 1-30, Industrial Area I, lake, golf)",recreational,1850.33
+"Phase I (Sectors 1-30, Industrial Area I, lake, golf)",agriculture,0.0
+"Phase I (Sectors 1-30, Industrial Area I, lake, golf)",public_utilities,13.7
+"Phase I (Sectors 1-30, Industrial Area I, lake, golf)",railway,0.0
+"Phase I (Sectors 1-30, Industrial Area I, lake, golf)",defence,0.0
+"Phase I (Sectors 1-30, Industrial Area I, lake, golf)",forest,0.0
+"Phase I (Sectors 1-30, Industrial Area I, lake, golf)",vacant,0.0
+"Phase II (Sectors 31-47, Industrial Area II)",residential,3460.26
+"Phase II (Sectors 31-47, Industrial Area II)",commercial,433.52
+"Phase II (Sectors 31-47, Industrial Area II)",transport,514.23
+"Phase II (Sectors 31-47, Industrial Area II)",industrial_it,272.08
+"Phase II (Sectors 31-47, Industrial Area II)",public_semi_public,372.18
+"Phase II (Sectors 31-47, Industrial Area II)",recreational,72.19
+"Phase II (Sectors 31-47, Industrial Area II)",agriculture,0.0
+"Phase II (Sectors 31-47, Industrial Area II)",public_utilities,34.3
+"Phase II (Sectors 31-47, Industrial Area II)",railway,0.0
+"Phase II (Sectors 31-47, Industrial Area II)",defence,0.0
+"Phase II (Sectors 31-47, Industrial Area II)",forest,0.0
+"Phase II (Sectors 31-47, Industrial Area II)",vacant,0.0
+"Phase III (Sectors 48-56, 61, 63)",residential,1371.31
+"Phase III (Sectors 48-56, 61, 63)",commercial,140.51
+"Phase III (Sectors 48-56, 61, 63)",transport,161.66
+"Phase III (Sectors 48-56, 61, 63)",industrial_it,0.0
+"Phase III (Sectors 48-56, 61, 63)",public_semi_public,92.41
+"Phase III (Sectors 48-56, 61, 63)",recreational,81.28
+"Phase III (Sectors 48-56, 61, 63)",agriculture,0.0
+"Phase III (Sectors 48-56, 61, 63)",public_utilities,23.37
+"Phase III (Sectors 48-56, 61, 63)",railway,0.0
+"Phase III (Sectors 48-56, 61, 63)",defence,0.0
+"Phase III (Sectors 48-56, 61, 63)",forest,0.0
+"Phase III (Sectors 48-56, 61, 63)",vacant,0.0
+Periphery,residential,1827.89
+Periphery,commercial,321.21
+Periphery,transport,622.26
+Periphery,industrial_it,537.68
+Periphery,public_semi_public,691.28
+Periphery,recreational,424.67
+Periphery,agriculture,0.0
+Periphery,public_utilities,230.96
+Periphery,railway,316.29
+Periphery,defence,1573.0
+Periphery,forest,2113.97
+Periphery,vacant,3082.67

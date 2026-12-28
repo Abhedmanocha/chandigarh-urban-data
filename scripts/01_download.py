@@ -3,7 +3,7 @@
 Existing files are never overwritten: data/raw is immutable.
 Failures are kept in the manifest so gaps stay visible.
 """
-import csv, datetime, hashlib, html, re, time
+import csv, datetime, hashlib, html, re, sys, time
 from pathlib import Path
 import requests
 import truststore
@@ -74,6 +74,18 @@ if not nuis.exists():  # read only the Chandigarh rows out of the 66 MB national
     db.execute(f"""copy (select * exclude(bbox) from '{NUIS}' where bbox.xmin<{LON[-1]} and bbox.xmax>{LON[0]}
                    and bbox.ymin<{LAT[-1]} and bbox.ymax>{LAT[0]}) to '{nuis}' (format parquet)""")
 record(nuis, "Bhuvan NUIS roads, Chandigarh extract", NUIS, "bhuvan-nuis", "ok")
+MS = "https://usaminedroads.z19.web.core.windows.net/drops/2025.04.28/Southern_Asia.zip"
+ms = RAW / "microsoft-roads/roads.geojsonl"
+if not ms.exists():  # 1.5 GB download; only Chandigarh's lines are kept
+    import subprocess, tempfile
+    ms.parent.mkdir(exist_ok=True)
+    with tempfile.TemporaryDirectory() as tmp:
+        subprocess.run(["curl", "-fL", "--retry", "5", MS, "-o", f"{tmp}/r.zip"], check=True)
+        near = re.compile(rb"\[76\.(6[7-9]|7|8[0-7])\d*,30\.(6[5-9]|7|80)")
+        unzip = subprocess.Popen(["unzip", "-p", f"{tmp}/r.zip"], stdout=subprocess.PIPE)
+        with open(ms, "wb") as f:
+            f.writelines(l.split(b"\t", 1)[1] for l in unzip.stdout if l.startswith(b"IND") and near.search(l))
+record(ms, "Microsoft Road Detections (April 2025), Chandigarh extract", MS, "microsoft-roads", "ok")
 page = RAW / "web/zoning-plans.html"
 fetch("https://chandigarh.gov.in/zoning-plans", page, "Zoning plans index", "web")
 seen = set()
@@ -85,8 +97,15 @@ for url, label in re.findall(r'<a[^>]*href="([^"]*files/documents/[^"]*\.pdf)"[^
 # The live site no longer serves these chapters, so use pinned Internet Archive captures.
 for c in csv.DictReader(open(ROOT / "metadata/cmp2031_captures.csv")):
     f = c["url"].rsplit("/", 1)[1]
+    if f == "annexures.pdf" and "--large" not in sys.argv and not (RAW / "master-plan-2031" / f).exists():
+        record(RAW / "master-plan-2031" / f, "CMP-2031: annexures (final edition)",
+               f"https://web.archive.org/web/{c['capture']}id_/{c['url']}", "master-plan-2031", "not downloaded: 128 MB, run with --large")
+        continue
     fetch(f"https://web.archive.org/web/{c['capture']}id_/{c['url']}", RAW / "master-plan-2031" / f,
           f"CMP-2031: {f[:-4]}", "master-plan-2031", b"%PDF")
+
+fetch("https://web.archive.org/web/20130905132149id_/http://chandigarh.gov.in/cmp2031/annexures.pdf",
+      RAW / "master-plan-2031/annexures-draft-2013.pdf", "CMP-2031 annexures, September 2013 draft", "master-plan-2031", b"%PDF")
 
 (ROOT / "metadata").mkdir(exist_ok=True)
 with open(ROOT / "metadata/manifest.csv", "w", newline="") as f:

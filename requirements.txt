@@ -6,3 +6,6 @@ pyarrow
 matplotlib
 truststore
 duckdb
+scipy
+rasterio
+opencv-python-headless

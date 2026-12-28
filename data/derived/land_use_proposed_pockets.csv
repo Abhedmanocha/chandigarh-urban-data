@@ -1,0 +1,18 @@
+pocket,location,proposed_zone,area_acres,residential,commercial,transport,industrial_it,public_semi_public,recreational,agriculture,public_utilities,forest,reserved,sum_matches_area
+1,Sarangpur,Institutional,353.46,0.0,0.0,0.0,0.0,251.72,101.74,0.0,0.0,0.0,0.0,True
+2,Near Sarangpur village,Residential,29.663,20.893,0.0,0.0,0.0,0.0,8.74,0.0,0.0,0.0,0.0,True
+3,Across Sarangpur village,Reserved,68.235,0.0,0.0,0.0,0.0,0.0,21.96,0.0,0.0,0.0,46.275,True
+4,Near Dhanas village,Residential,32.824,26.2,0.0,0.0,0.0,0.0,6.0,0.0,0.0,0.0,0.0,True
+5,"Opposite Milkmen Colony, Dhanas",Institutional,258.062,0.0,0.0,0.0,0.0,132.122,86.86,0.0,39.08,0.0,0.0,True
+6,West of Sector 38,Commercial,92.47,26.5,44.4,6.57,0.0,15.0,0.0,0.0,0.0,0.0,0.0,True
+7,Maloya,Residential,166.322,121.102,0.0,0.0,0.0,0.0,45.22,0.0,0.0,0.0,0.0,True
+8,Maloya,Reserved,320.0,0.0,0.0,0.0,0.0,0.0,57.44,0.0,0.0,0.0,262.56,True
+9,Behind defence area,Green,187.471,0.0,0.0,0.0,0.0,0.0,0.0,187.471,0.0,0.0,0.0,True
+10,Merged into pocket 9,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,True
+11,Along Chandigarh-Ambala road,Green / open space,66.25,0.0,0.0,0.0,0.0,0.0,0.0,66.25,0.0,0.0,0.0,True
+12,Between route 2 and UT boundary,Green / open space,123.477,0.0,0.0,0.0,0.0,0.0,0.0,123.477,0.0,0.0,0.0,True
+13,Abutting route 2,Commercial (warehousing),160.06,0.0,97.06,45.0,0.0,0.0,18.0,0.0,0.0,0.0,0.0,True
+14,Abutting Chandigarh-Kalka road,Institutional,56.14,0.0,0.0,0.0,0.0,56.14,0.0,0.0,0.0,0.0,0.0,True
+15,Between IT Park Phase II and route 3,Industrial (IT),327.48,0.0,0.0,0.0,283.56,0.0,43.92,0.0,0.0,0.0,0.0,True
+16,"Behind the lake, around Kaimbwala",Forest,450.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,450.0,0.0,True
+17,"Behind Rajindra Park, around Khuda Ali Sher",Green / open space,296.66,0.0,0.0,0.0,0.0,0.0,0.0,296.66,0.0,0.0,0.0,True

@@ -4,4 +4,4 @@ __pycache__/
 data/raw/master-plan-2031/*.pdf
 data/raw/zoning/*.pdf
 data/raw/osm/*.json
-metadata/manifest.csv
+data/raw/microsoft-roads/

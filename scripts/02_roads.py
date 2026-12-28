@@ -42,18 +42,19 @@ GROUP = {**dict.fromkeys(["trunk", "trunk_link", "primary", "primary_link", "sec
          **dict.fromkeys(["residential", "living_street"], "local"), "service": "service", "track": "service",
          **dict.fromkeys(["footway", "path", "pedestrian", "steps", "bridleway"], "pedestrian"),
          "cycleway": "cycleway", "construction": "construction"}
+r = r[r.length > 1].reset_index(drop=True)  # slivers left by clipping
 r["road_group"] = r.highway.map(GROUP).fillna("other")
 r["name"] = r.name.replace({"Himalya Marg": "Himalaya Marg", "Parv Marg": "Purv Marg"})
 
-# The Master Plan (12.3) names these six as V2 examples. V3 is inferred, not published:
+# The Master Plan names six V2s (12.3); its land use map labels Udyog Path and Vikas Marg V2 too. V3 is inferred, not published:
 # an arterial that is not a V2 and has most of its length within 60 m of a sector edge.
-V2 = {"Madhya Marg", "Dakshin Marg", "Jan Marg", "Himalaya Marg", "Uttar Marg", "Purv Marg"}
+V2 = {"Madhya Marg", "Dakshin Marg", "Jan Marg", "Himalaya Marg", "Uttar Marg", "Purv Marg", "Udyog Path", "Vikas Marg"}
 edges = s.boundary.union_all().buffer(60)
 near = r.geometry.intersection(edges).length / r.length
 r["v_class"], r["v_class_basis"] = None, None
 v3 = (r.road_group == "arterial") & (near > 0.6)
 r.loc[v3, ["v_class", "v_class_basis"]] = ["V3", "inferred: arterial on sector edge"]
-r.loc[r.name.isin(V2), ["v_class", "v_class_basis"]] = ["V2", "named in Master Plan 2031, 12.3"]
+r.loc[r.name.isin(V2), ["v_class", "v_class_basis"]] = ["V2", "named V2 in Master Plan 2031"]
 r["length_m"] = r.length.round(1)
 mid = gpd.GeoDataFrame(geometry=r.geometry.interpolate(0.5, normalized=True), crs=UTM)
 j = gpd.sjoin(mid, s[["sector", "geometry"]], how="left", predicate="within")
