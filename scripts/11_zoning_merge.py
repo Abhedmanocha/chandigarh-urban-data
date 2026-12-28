@@ -27,7 +27,7 @@ for s in sorted(rev.index, key=key):
         C = json.load(open(f"metadata/zoning_config/{s}.json")) if os.path.exists(f"metadata/zoning_config/{s}.json") else {}
     f = rep.get("fit") if isinstance(rep.get("fit"), dict) else {}
     n = 0 if p is None else len(p)
-    q = dict(sheet=s, sector=s.split("-")[0], included=r.include, plots=n, missing_numbers=len(rep.get("missing_numbers", [])),
+    q = dict(sheet=s, sector=s.split("-")[0], included=r.include, plots=n, numbers_skipped_in_range=len(rep.get("missing_numbers", [])),
              m_per_point=f.get("scale"), street_points_inside_plots_pct=f.get("inside"), row_offset_median_m=f.get("row_offset_median_m", rep.get("row_offset_median_m")),
              building_zones_covered_today_pct=f.get("buildings_cover_pct"), drawing_no=C.get("drawing_no"), dated=C.get("dated"), review_note=r.note)
     if n:
@@ -63,7 +63,8 @@ P.loc[dup, "plot_id"] += "#" + (P[dup].groupby("plot_id").cumcount() + 1).astype
 P = P[["plot_id", "sector", "sheet", "plot_no", "postal_no", "use", "area_m2", "area_sqyd", "building_zone_m2", "covered_today_pct", "street_crosses_today", "geometry"]]
 assert P.plot_id.is_unique and P.is_valid.all()
 Z["area_m2"] = Z.area.round(); Z["area_acres"] = (Z.area / 4046.856).round(2); Z["sector"] = Z.sheet.str.split("-").str[0]
-Z = Z[["sector", "sheet", "use", "area_m2", "area_acres", "geometry"]]
+Z["name"] = Z["name"] if "name" in Z else None
+Z = Z[["sector", "sheet", "use", "name", "area_m2", "area_acres", "geometry"]]
 T = T[["sheet", "geometry"]]; T = T.assign(sector=T.sheet.str.split("-").str[0])[["sector", "sheet", "geometry"]]
 for g, n in ((P, "zoning_plots"), (Z, "zoning_use_zones"), (T, "zoning_protected_trees")):
     g.to_crs(4326).to_file(f"data/derived/{n}.geojson", driver="GeoJSON", COORDINATE_PRECISION=7)
