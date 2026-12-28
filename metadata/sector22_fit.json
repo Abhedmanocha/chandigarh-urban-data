@@ -1,0 +1,58 @@
+{
+ "22-A": {
+  "m_per_point": 0.9478,
+  "street_points": 361,
+  "street_points_inside_plots_pct": 2.5,
+  "drawing": 55,
+  "dated": "1953-02-25",
+  "plots": 96,
+  "building_zone_covered_by_footprints_pct": 71,
+  "plots_touching_a_footprint_pct": 89,
+  "rows_checked": 7,
+  "row_offset_median_m": 1.0,
+  "row_offset_90th_pct_m": 1.9,
+  "row_offset_max_m": 2.5
+ },
+ "22-B": {
+  "m_per_point": 1.206,
+  "street_points": 1582,
+  "street_points_inside_plots_pct": 0.6,
+  "drawing": 54,
+  "dated": "1953-02-27",
+  "plots": 658,
+  "building_zone_covered_by_footprints_pct": 90,
+  "plots_touching_a_footprint_pct": 100,
+  "rows_checked": 46,
+  "row_offset_median_m": 1.2,
+  "row_offset_90th_pct_m": 3.8,
+  "row_offset_max_m": 6.0
+ },
+ "22-C": {
+  "m_per_point": 1.2339,
+  "street_points": 1445,
+  "street_points_inside_plots_pct": 5.3,
+  "drawing": 57,
+  "dated": "1953-02-25",
+  "plots": 597,
+  "building_zone_covered_by_footprints_pct": 70,
+  "plots_touching_a_footprint_pct": 91,
+  "rows_checked": 40,
+  "row_offset_median_m": 1.5,
+  "row_offset_90th_pct_m": 4.7,
+  "row_offset_max_m": 12.5
+ },
+ "22-D": {
+  "m_per_point": 0.9049,
+  "street_points": 275,
+  "street_points_inside_plots_pct": 0.0,
+  "drawing": 56,
+  "dated": "1953-02-25",
+  "plots": 104,
+  "building_zone_covered_by_footprints_pct": 79,
+  "plots_touching_a_footprint_pct": 99,
+  "rows_checked": 5,
+  "row_offset_median_m": 1.5,
+  "row_offset_90th_pct_m": 2.6,
+  "row_offset_max_m": 2.6
+ }
+}
