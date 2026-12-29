@@ -2,6 +2,8 @@
 
 Public space, cycle tracks, shade, crashes, land use and zoning for Chandigarh, for research and journalism on its streets and open land. Built from official planning documents, satellite images and open map data. Every file can be traced to a source and rebuilt with the scripts here.
 
+**[Open the interactive map](https://abhedmanocha.github.io/chandigarh-urban-data/)**
+
 **In short:** a tenth of the land zoned as public space is now inside a campus, temple or other building. Cycle tracks stop and start again in sixteen places. The newest sectors have the least track and the fewest tall trees. Four in ten people killed on the roads in 2025 were walking.
 
 None of this has been checked on the ground yet. Each section says what to verify before publishing.
@@ -68,9 +70,9 @@ None of this has been checked on the ground yet. Each section says what to verif
 
 The administration publishes its zoning as separate drawings. Here 85 of them are turned into one map layer: 20,478 plots and 1,165 use zones in 33 sectors.
 
-### Open the interactive map
+### Interactive map
 
-Download the repository, run `python -m http.server -d web`, and open `http://localhost:8000`. It has four views: lost public space, the cycle network, shade and heat, and the ten places.
+**[Open the map](https://abhedmanocha.github.io/chandigarh-urban-data/)**. It has four views: [lost public space](https://abhedmanocha.github.io/chandigarh-urban-data/#open), [the cycle network](https://abhedmanocha.github.io/chandigarh-urban-data/#cycle), [shade and heat](https://abhedmanocha.github.io/chandigarh-urban-data/#shade) and [the ten places](https://abhedmanocha.github.io/chandigarh-urban-data/#ten-places). To run it on your own computer, use `python -m http.server -d web`.
 
 ### More maps
 
