@@ -52,6 +52,8 @@ for i in range(len(m)):
     out.append({"road": names.idxmax() if len(names) else "", "where": "; ".join(w[:4]), "length_m": round(g.length.sum()), "track_before": both[0], "track_after": both[1], "geometry": g.geometry.union_all()})
 G = gpd.GeoDataFrame(out, crs=U); G["gap_type"] = np.where(G.track_before & G.track_after, "break between two tracks", np.where(G.track_before | G.track_after, "track ends", "no track either side"))
 G = G[G.length_m >= 60].sort_values(["gap_type", "length_m"], ascending=[True, False]).reset_index(drop=True); G.insert(0, "gap_id", [f"G{i+1:03d}" for i in range(len(G))])
+v = pd.read_csv("metadata/street_view_check.csv").set_index("check_id"); v = v[v.group == "cycle break"]      # looked at by eye, December 2026
+G["street_view"] = [v.result.get(i, "") if t == "break between two tracks" else "" for i, t in zip(G.gap_id, G.gap_type)]
 G.to_crs(4326).to_file("data/derived/cycle_gaps.geojson", COORDINATE_PRECISION=6); G.drop(columns="geometry").to_csv("data/derived/cycle_gaps.csv", index=False)
 print(G.groupby("gap_type").length_m.agg(["count", "sum"])); print(G[G.gap_type == "break between two tracks"].drop(columns="geometry").head(25).to_string())
 

@@ -41,13 +41,13 @@ o = rd("open_space_buildings"); t, n = o.taken_m2.sum() / 4046.856, o.area_m2.su
 f = card("A tenth of planned public space is in other use", "Change of use, not proof of a breach. Sources: Chandigarh Administration, OpenStreetMap, Overture."); a = city(f, o.total_bounds); o[~hi].plot(ax=a, color=PALE); o[hi].plot(ax=a, color=GREEN)
 side(f, f"{t:.0f} acres", f"of {n:.0f} zoned as public space\nare now inside a campus,\nplace of worship or building", [Patch(color=GREEN, label="20% or more in other use"), Patch(color=PALE, label="Less than 20%")]); save(f, "2_public_space")
 
-c = rd("cycle_infrastructure_osm"); g = rd("cycle_gaps"); g = g[g.gap_type == "break between two tracks"]
-f = card("Cycle tracks stop and start again", "Tracks as mapped in OpenStreetMap; some may exist unmapped. © OpenStreetMap contributors."); a = city(f, grid); c[c.kind == "track"].plot(ax=a, color=BLUE, lw=2.4); g.plot(ax=a, color=ORANGE, lw=8)
-side(f, f"{len(g)} breaks", f"between two tracks,\nabout {g.length_m.sum() / 1000:.0f} km in all", [Line2D([], [], color=BLUE, lw=4, label="Cycle track"), Line2D([], [], color=ORANGE, lw=9, label="Break"), Line2D([], [], color=ROAD, lw=2, label="Other main road")]); save(f, "3_cycle_breaks")
+c = rd("cycle_infrastructure_osm"); g = rd("cycle_gaps"); g = g[g.gap_type == "break between two tracks"]; g = g[g.street_view == "no path seen"]
+f = card("Cycle tracks stop and start again", "Tracks as mapped in OpenStreetMap; some exist unmapped. Breaks checked in Street View. © OpenStreetMap contributors."); a = city(f, grid); c[c.kind == "track"].plot(ax=a, color=BLUE, lw=2.4); g.plot(ax=a, color=ORANGE, lw=8)
+side(f, f"{len(g)} breaks", f"between two tracks,\n{g.length_m.sum() / 1000:.1f} km in all, where\nStreet View shows no path", [Line2D([], [], color=BLUE, lw=4, label="Cycle track"), Line2D([], [], color=ORANGE, lw=9, label="Break"), Line2D([], [], color=ROAD, lw=2, label="Other main road")]); save(f, "3_cycle_breaks")
 
 P = csv("phase_comparison"); names = ["Sectors 1–30", "Sectors 31–47", "Newest (48–63)"]
-f = card("The newest sectors have the least track and tree cover", "Tracks: OpenStreetMap. Trees 3 m and taller: Meta and WRI, images mostly 2009 to 2020, so recent planting is missed.")
-for x, m, ttl, col in ((.18, "main_road_with_track_pct", "Main road with a cycle track", BLUE), (.66, "tree_cover_pct", "Tree cover", GREEN)): bars(f.add_axes([x, .14, .31, .62]), names if x < .5 else ["1–30", "31–47", "48–63"], P[m].tolist(), [f"{v:.0f}%" for v in P[m]], col, ttl)
+f = card("The newest sectors have the least tree cover", "Trees 3 m and taller: Meta and WRI, images mostly 2009 to 2020, so recent planting is missed.")
+bars(f.add_axes([.2, .14, .74, .64]), names, P.tree_cover_pct.tolist(), [f"{v:.0f}%" for v in P.tree_cover_pct], GREEN, "Land under trees")
 save(f, "4_newest_sectors")
 
 T = csv("crash_totals_reported").query("period == 'full year'")

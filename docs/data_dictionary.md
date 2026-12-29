@@ -93,7 +93,10 @@ Same meaning as the Sector 22 layers, for all sheets. `covered_today_pct` is the
 | `mapped_there_osm` | Names or types of places mapped in the zone |
 
 ## cycle_gaps
-`gap_type` is a break between two tracks, a track that ends, or no track on either side. Each direction of a divided road is a separate row. `where` names the nearest sectors.
+`gap_type` is a break between two tracks, a track that ends, or no track on either side. Each direction of a divided road is a separate row. `where` names the nearest sectors. `street_view` is what Google Street View showed on that side, for breaks between two tracks only: path seen, path on part, no path seen, or unclear.
+
+## metadata/street_view_check.csv
+What was seen by eye in Google Street View and Google Earth on 29 December 2026, with the date of each photo. Several points in one row are separated by semicolons. A photo cannot show whether a path is officially a cycle track. Nothing was traced or copied from the images.
 
 ## crash_locations_reported, crash_totals_reported.csv
 Copied from news reports of official data. Blank coordinates mean the place could not be located with confidence. In the totals, `period` marks 2026 as a part year. `pedestrian_deaths` and `cyclist_deaths` come from other reports, named in `road_user_source`. The 2024 ones were counted when the year stood at 81 deaths, later settled at 75, so do not divide one by the other.
@@ -105,7 +108,7 @@ Copied from news reports of official data. Blank coordinates mean the place coul
 Traffic volume divided by road capacity, from a 2009 study quoted in the Master Plan. 1 means full. Two roads are only described as above 1.
 
 ## sector_scores
-`tree_cover_pct` is land under trees 3 m or taller. `green_pct` is land with a vegetation index of 0.4 or more in October-November 2026. `surface_temp_c` is the median of 24 clear April-June days, 2023-2026. `park_m2_per_person_2001` uses 2001 population and is blank below 1,000 people. `main_road_with_track_pct` covers main roads within 60 m of the sector.
+`tree_cover_pct` is land under trees 3 m or taller. `green_pct` is land with a vegetation index of 0.4 or more in October-November 2026. `surface_temp_c` is the median of 24 clear April-June days, 2023-2026. `park_m2_per_person_2001` uses 2001 population and is blank below 1,000 people. `main_road_with_track_pct` covers main roads within 60 m of the sector. It is a minimum, and not safe for comparing sectors or phases: at 9 of 14 random Phase III spots with no mapped track, Street View shows a path.
 
 ## walkability_by_sector and walk_times_100m
 Homes are buildings of 20 sq m or more on land the Master Plan map shows as residential, weighted by estimated floor area. Walks follow OpenStreetMap streets and paths at 4.8 km/h (10 minutes is 800 m); `slow` uses 3.6 km/h (600 m). `same_sector` counts only places reached without leaving the sector. `frequent_bus` is a stop with four or more buses an hour, all routes together, between 8 and 10 am. Parks are 1 acre or more and count as reached at any point within 25 m of a street, so a wall or locked gate would make the walk longer. Private streets are assumed open to walkers. Areas with fewer than 50 home buildings are left out of the table.

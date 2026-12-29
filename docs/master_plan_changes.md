@@ -24,7 +24,7 @@ The change that does reach existing homes is separate. On 16 September 2026 the 
 
 **Height.** In Phase III, 90% of built land is under about 13 m (satellite estimates, 2023). Vacant group housing land there could rise to 30 m, including the parking floor, with 2.5 times the floor space (floor area ratio 1.2 to 3.0).
 
-**Where growth lands.** Phase III is the part with the least cycle track (13% of main road length), the fewest tall trees (15%) and the least mapped park (7%).
+**Where growth lands.** Phase III is the part with the fewest tall trees (15%) and the least mapped park (7%).
 
 **People.** Maloya's 178 acres at the reported 250 people per acre would hold about 44,500. [Another 361 acres](https://www.thefinancialworld.com/chandigarh-moves-to-unlock-land-for-high-rise-housing-and-bigger-factories/) of vacant and Housing Board land would hold about 90,000 at the same density. The two may overlap. Even together, about 135,000 people on top of roughly 13 lakh stays under the plan's ceiling of 16 lakh.
 

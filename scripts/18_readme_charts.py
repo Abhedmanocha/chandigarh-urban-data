@@ -41,11 +41,11 @@ o[~hi].plot(ax=a, color=PALE); o[hi].plot(ax=a, color=GREEN); a.legend(handles=[
 b = S[S.zoned_open_acres > 5].sort_values("zoned_open_taken_pct", ascending=False).head(10)
 bars(f.add_axes([.75, .16, .23, .66]), "Sector " + b.sector, b.zoned_open_taken_pct.tolist(), [f"{v:.0f}%" for v in b.zoned_open_taken_pct], GREEN, "Share in other use"); save(f, "lost_public_space")
 # 2 cycle network
-c = rd("cycle_infrastructure_osm"); g = rd("cycle_gaps"); g = g[g.gap_type == "break between two tracks"]; w = csv("cycle_track_by_road"); w = w[(w.carriageway_km > 6) & (w.road != "(unnamed)")].sort_values("track_pct")
-f = fig("Cycle tracks stop and start again", f"{len(g)} breaks between two tracks add up to {g.length_m.sum() / 1000:.0f} km of main road", "“No track” means OpenStreetMap shows none; check on the ground. Each direction of a divided road counts separately. Source: OpenStreetMap contributors.")
-a = f.add_axes([.02, .05, .6, .83]); base(a, box=grid); main.plot(ax=a, color=ROAD, lw=.8); c[c.kind == "track"].plot(ax=a, color=BLUE, lw=2); g.plot(ax=a, color=ORANGE, lw=6)
-a.legend(handles=[Line2D([], [], color=BLUE, lw=3, label="Cycle track"), Line2D([], [], color=ORANGE, lw=6, label="Break between two tracks"), Line2D([], [], color=ROAD, lw=2, label="Other main road")], loc="lower left", frameon=False, fontsize=12)
-bars(f.add_axes([.76, .12, .22, .7]), w.road, w.track_pct.tolist(), [f"{v:.0f}%" for v in w.track_pct], BLUE, "Length with a track", 100); save(f, "cycle_breaks")
+c = rd("cycle_infrastructure_osm"); g = rd("cycle_gaps"); g = g[g.gap_type == "break between two tracks"]; no = g[g.street_view == "no path seen"]; may = g[g.street_view.isin(["path on part", "unclear"])]; w = csv("cycle_track_by_road"); w = w[(w.carriageway_km > 6) & (w.road != "(unnamed)")].sort_values("track_pct")
+f = fig("Cycle tracks stop and start again", f"{len(no)} breaks, {no.length_m.sum() / 1000:.1f} km in all, show no path in Street View. {len(may)} more are partly paved or unclear", "Tracks as mapped in OpenStreetMap, which misses some, so shares are minimums. Breaks checked by eye at one or two points each. Source: OpenStreetMap contributors.")
+a = f.add_axes([.02, .05, .6, .83]); base(a, box=grid); main.plot(ax=a, color=ROAD, lw=.8); c[c.kind == "track"].plot(ax=a, color=BLUE, lw=2); may.plot(ax=a, color="#f3b08f", lw=6); no.plot(ax=a, color=ORANGE, lw=6)
+a.legend(handles=[Line2D([], [], color=BLUE, lw=3, label="Cycle track"), Line2D([], [], color=ORANGE, lw=6, label="Break, no path seen"), Line2D([], [], color="#f3b08f", lw=6, label="Break, partly paved or unclear"), Line2D([], [], color=ROAD, lw=2, label="Other main road")], loc="lower left", frameon=False, fontsize=12)
+bars(f.add_axes([.76, .12, .22, .7]), w.road, w.track_pct.tolist(), [f"{v:.0f}%" for v in w.track_pct], BLUE, "Length with a mapped track", 100); save(f, "cycle_breaks")
 # 3 shade and heat
 f = fig("Shade is uneven, and Sector 45 stands out", "13% tree cover and a surface 1.4 °C hotter than the typical sector", "Trees 3 m and taller, images mostly 2009 to 2020. Surface temperature at about 10:55 am on clear April to June days, 2023 to 2026; not air temperature. Sources: Meta and WRI, USGS Landsat.")
 for i, (m, n, u, cs) in enumerate([("tree_cover_pct", "Tree cover", "%", ["#e3efe4", "#1c6b35"]), ("surface_temp_c", "Surface temperature", " °C", ["#fdeee2", "#a8320a"])]):
@@ -56,8 +56,8 @@ for i, (m, n, u, cs) in enumerate([("tree_cover_pct", "Tree cover", "%", ["#e3ef
     q = f.add_axes([.03 + .5 * i, .075, .16, .018]); q.imshow([list(range(100))], cmap=cm, aspect="auto"); q.axis("off"); f.text(.2 + .5 * i, .084, f"{lo:.0f} to {hi2:.0f}{u}", fontsize=12, color=SOFT, va="center")
 save(f, "shade_heat")
 # 4 phases
-P = csv("phase_comparison"); f = fig("The newest sectors have the least cycle track and the fewest tall trees", "Phase I: Sectors 1 to 30. Phase II: 31 to 47. Phase III: 48 to 56, 61 and 63", "Tree images are mostly from 2009 to 2020, so recent planting in newer sectors is missed. Track share covers main roads beside the sectors.", h=4.9)
-for i, (m, n, col) in enumerate([("main_road_with_track_pct", "Main road with a cycle track", BLUE), ("tree_cover_pct", "Tree cover", GREEN), ("park_pct", "Mapped park", PALE)]): bars(f.add_axes([.09 + .32 * i, .13, .22, .53]), "Phase " + P.phase, P[m].tolist(), [f"{v:.0f}%" for v in P[m]], col, n)
+P = csv("phase_comparison"); f = fig("The newest sectors have the fewest tall trees", "Phase I: Sectors 1 to 30. Phase II: 31 to 47. Phase III: 48 to 56, 61 and 63", "Tree images are mostly from 2009 to 2020, so recent planting in newer sectors is missed.", h=4.9)
+for i, (m, n, col) in enumerate([("tree_cover_pct", "Tree cover", GREEN), ("park_pct", "Mapped park", PALE)]): bars(f.add_axes([.09 + .48 * i, .13, .36, .53]), "Phase " + P.phase, P[m].tolist(), [f"{v:.0f}%" for v in P[m]], col, n)
 save(f, "phases")
 # 5 crashes and traffic
 T = csv("crash_totals_reported"); full = T[T.period == "full year"]; J = csv("traffic_junction_counts_reported")
@@ -65,7 +65,7 @@ f = fig("Road deaths rose again after 2023, and four in ten victims were walking
 bars(f.add_axes([.07, .12, .33, .6]), full.year.astype(str), full.deaths.tolist(), full.deaths.astype(str).tolist(), ORANGE, "Road deaths by year"); bars(f.add_axes([.64, .12, .33, .6]), J.junction, J.peak_hour_vehicles.tolist(), [f"{v:,}" for v in J.peak_hour_vehicles], "#7b8488", "Vehicles in the peak hour"); save(f, "crashes_traffic")
 # 6 ten places
 p = rd("places_to_fix"); K = {"crash black spot": INK, "cycle track break": ORANGE, "planned open space in other use": GREEN, "little shade or park": "#8a5a00"}
-f = fig("Ten places to look at first", "Chosen by a fixed rule, not a blended score", "Rule: two crash black spots with no nearby track, three longest track breaks, three planned greens with most land in other use, two sectors ranking worst for trees, parks and heat.", h=9.8)
+f = fig("Ten places to look at first", "Chosen by a fixed rule, not a blended score", "Rule: two crash black spots with no nearby track, three longest breaks with no path seen, three planned greens with most land in other use, two sectors ranking worst for trees, parks and heat.", h=9.8)
 a = f.add_axes([.02, .05, .58, .83]); bx = [min(grid[0], p.total_bounds[0]), grid[1], max(grid[2], p.total_bounds[2]), grid[3]]; base(a, names=False, box=bx); main.plot(ax=a, color=ROAD, lw=.6); y = .85
 for _, r in p.iterrows():
     a.plot(r.geometry.x, r.geometry.y, "o", ms=23, color=K[r.kind], mec="white", mew=1.5, zorder=5); a.text(r.geometry.x, r.geometry.y, r.id, color="white", weight="bold", ha="center", va="center_baseline", zorder=6)

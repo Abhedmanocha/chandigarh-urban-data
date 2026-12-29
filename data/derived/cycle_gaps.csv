@@ -1,87 +1,87 @@
-gap_id,road,where,length_m,track_before,track_after,gap_type
-G001,Sukhna Path,between Sectors 20 and 30,716,True,True,break between two tracks
-G002,Sukhna Path,between Sectors 19 and 27,707,True,True,break between two tracks
-G003,Pashchim Marg,edge of Sector 38; between Sectors 25 and 38,704,True,True,break between two tracks
-G004,Chandi Path,between Sectors 29 and 30,658,True,True,break between two tracks
-G005,Vidya Marg,between Sectors 14 and 25,658,True,True,break between two tracks
-G006,Pashchim Marg,between Sectors 25 and 25W; between Sectors 25 and 38,593,True,True,break between two tracks
-G007,Vigyan Path,between Sectors 3 and 10,318,True,True,break between two tracks
-G008,Chandi Path,between Sectors 26 and 26E,300,True,True,break between two tracks
-G009,Sukhna Path,between Sectors 19 and 27,295,True,True,break between two tracks
-G010,Vidya Marg,between Sectors 40 and 41,241,True,True,break between two tracks
-G011,,between Sectors 32 and 33; between Sectors 33 and 45,226,True,True,break between two tracks
-G012,Sarovar Path,between Sectors 18 and 19,200,True,True,break between two tracks
-G013,Sarovar Path,between Sectors 18 and 19,198,True,True,break between two tracks
-G014,Dakshin Marg,outside the sectors,97,True,True,break between two tracks
-G015,Sukhna Path,between Sectors 20 and 30,85,True,True,break between two tracks
-G016,Dakshin Marg,between Sectors 29 and 31,66,True,True,break between two tracks
-G017,,edge of Sector 39; edge of Sector 56,2180,False,False,no track either side
-G018,,between Sectors 54 and 55; between Sectors 40 and 55; between Sectors 39 and 56,2174,False,False,no track either side
-G019,Madhya Marg,edge of Sector Manimajra; outside the sectors; edge of Sector 26E,1876,False,False,no track either side
-G020,Jan Marg,between Sectors 42 and 43; between Sectors 52 and 53,1389,False,False,no track either side
-G021,Chandi Path,between Sectors 29 and 30,1330,False,False,no track either side
-G022,,edge of Sector 26E,972,False,False,no track either side
-G023,,between Sectors 26 and 26E; edge of Sector 26E,963,False,False,no track either side
-G024,Purv Marg,between Sectors 28 and 26E; edge of Sector 26E,870,False,False,no track either side
-G025,Purv Marg,edge of Sector 26E; between Sectors 28 and 26E,862,False,False,no track either side
-G026,,edge of Sector 39,841,False,False,no track either side
-G027,,between Sectors 50 and 63,810,False,False,no track either side
-G028,,edge of Sector 56,804,False,False,no track either side
-G029,Dakshin Marg,between Sectors 29 and 31; between Sectors 29 and 30,774,False,False,no track either side
-G030,Udyan Path,between Sectors 41 and 42; between Sectors 53 and 54,680,False,False,no track either side
-G031,,between Sectors 52 and 61,663,False,False,no track either side
-G032,,between Sectors 52 and 61,647,False,False,no track either side
-G033,Purv Marg,edge of Sector 29,626,False,False,no track either side
-G034,Dakshin Marg,outside the sectors,615,False,False,no track either side
-G035,Dakshin Marg,outside the sectors,608,False,False,no track either side
-G036,,edge of Sector 49,473,False,False,no track either side
-G037,,edge of Sector Manimajra,334,False,False,no track either side
-G038,Madhya Marg,outside the sectors,258,False,False,no track either side
-G039,,edge of Sector 48,254,False,False,no track either side
-G040,,edge of Sector 51; between Sectors 50 and 51,232,False,False,no track either side
-G041,,between Sectors 50 and 51; edge of Sector 51,213,False,False,no track either side
-G042,,edge of Sector Manimajra,168,False,False,no track either side
-G043,Uttar Marg,between Sectors 2 and 3,102,False,False,no track either side
-G044,Himalaya Marg,between Sectors 21 and 22,88,False,False,no track either side
-G045,Himalaya Marg,between Sectors 45 and 46; between Sectors 45 and 50; between Sectors 44 and 51; between Sectors 51 and 52,2684,True,False,track ends
-G046,Purv Marg,between Sectors 31 and 47; edge of Sector 47; edge of Sector 48,1971,True,False,track ends
-G047,NH5,between Sectors 41 and 42; between Sectors 42 and 53; between Sectors 42 and 43; between Sectors 43 and 52,1933,True,False,track ends
-G048,NH5,between Sectors 43 and 44; between Sectors 43 and 52; between Sectors 42 and 43; between Sectors 42 and 53,1918,False,True,track ends
-G049,Sarovar Path,edge of Sector 63; between Sectors 50 and 51; between Sectors 44 and 45,1695,False,True,track ends
-G050,Madhya Marg,between Sectors 12 and 14; outside the sectors,1597,True,False,track ends
-G051,Madhya Marg,between Sectors 12 and 14,1580,False,True,track ends
-G052,,between Sectors 50 and 51,1555,True,False,track ends
-G053,Uttar Marg,between Sectors 1 and 3; between Sectors 2 and 3; between Sectors 2 and Rajindra Park,1497,True,False,track ends
-G054,Chandi Path,between Sectors 48 and 49,1354,False,True,track ends
-G055,Chandi Path,between Sectors 48 and 49,1347,True,False,track ends
-G056,,between Sectors 49 and 50,1344,False,True,track ends
-G057,,between Sectors 49 and 50,1329,True,False,track ends
-G058,Dakshin Marg,outside the sectors,1223,True,False,track ends
-G059,Jan Marg,between Sectors 52 and 53,1222,False,True,track ends
-G060,Jan Marg,between Sectors 16 and 17,1175,True,False,track ends
-G061,Himalaya Marg,between Sectors 51 and 52; between Sectors 43 and 44,1164,False,True,track ends
-G062,Himalaya Marg,between Sectors 17 and 18,1134,True,False,track ends
-G063,Vigyan Path,between Sectors 3 and 10; between Sectors 2 and 11,1032,True,False,track ends
-G064,,between Sectors 55 and 56; between Sectors 39 and 40,871,False,True,track ends
-G065,,between Sectors 55 and 56,824,True,False,track ends
-G066,Dakshin Marg,outside the sectors,818,False,True,track ends
-G067,Chandi Path,between Sectors 31 and 32,779,True,False,track ends
-G068,Vidya Marg,between Sectors 14 and 25,718,True,False,track ends
-G069,Udyan Path,between Sectors 53 and 54,711,False,True,track ends
-G070,,between Sectors 54 and 55,659,True,False,track ends
-G071,Purv Marg,edge of Sector 48; between Sectors 47 and 48,616,False,True,track ends
-G072,Vigyan Path,between Sectors 5 and 8,610,False,True,track ends
-G073,,between Sectors 47 and 48,430,False,True,track ends
-G074,Udyog Path,between Sectors 19 and 20,404,True,False,track ends
-G075,Himalaya Marg,between Sectors 4 and 5,349,False,True,track ends
-G076,Shanti Path,between Sectors 36 and 42,348,True,False,track ends
-G077,,between Sectors 21 and 22,298,False,True,track ends
-G078,Chandi Path,between Sectors 26 and 26E,296,False,True,track ends
-G079,Jan Marg,edge of Sector 1,234,True,False,track ends
-G080,Vigyan Path,between Sectors 6 and 26,118,False,True,track ends
-G081,Udyog Path,between Sectors 28 and 29,108,True,False,track ends
-G082,Dakshin Marg,between Sectors 22 and 23,108,False,True,track ends
-G083,Udyog Path,between Sectors 28 and 29,107,False,True,track ends
-G084,Himalaya Marg,between Sectors 43 and 44,104,True,False,track ends
-G085,Dakshin Marg,between Sectors 22 and 23,101,False,True,track ends
-G086,Dakshin Marg,between Sectors 20 and 21,65,False,True,track ends
+gap_id,road,where,length_m,track_before,track_after,gap_type,street_view
+G001,Sukhna Path,between Sectors 20 and 30,716,True,True,break between two tracks,path seen
+G002,Sukhna Path,between Sectors 19 and 27,707,True,True,break between two tracks,path on part
+G003,Pashchim Marg,edge of Sector 38; between Sectors 25 and 38,704,True,True,break between two tracks,no path seen
+G004,Chandi Path,between Sectors 29 and 30,658,True,True,break between two tracks,no path seen
+G005,Vidya Marg,between Sectors 14 and 25,658,True,True,break between two tracks,path on part
+G006,Pashchim Marg,between Sectors 25 and 25W; between Sectors 25 and 38,593,True,True,break between two tracks,path on part
+G007,Vigyan Path,between Sectors 3 and 10,318,True,True,break between two tracks,path seen
+G008,Chandi Path,between Sectors 26 and 26E,300,True,True,break between two tracks,no path seen
+G009,Sukhna Path,between Sectors 19 and 27,295,True,True,break between two tracks,no path seen
+G010,Vidya Marg,between Sectors 40 and 41,241,True,True,break between two tracks,no path seen
+G011,,between Sectors 32 and 33; between Sectors 33 and 45,226,True,True,break between two tracks,unclear
+G012,Sarovar Path,between Sectors 18 and 19,200,True,True,break between two tracks,no path seen
+G013,Sarovar Path,between Sectors 18 and 19,198,True,True,break between two tracks,no path seen
+G014,Dakshin Marg,outside the sectors,97,True,True,break between two tracks,unclear
+G015,Sukhna Path,between Sectors 20 and 30,85,True,True,break between two tracks,unclear
+G016,Dakshin Marg,between Sectors 29 and 31,66,True,True,break between two tracks,path seen
+G017,,edge of Sector 39; edge of Sector 56,2180,False,False,no track either side,
+G018,,between Sectors 54 and 55; between Sectors 40 and 55; between Sectors 39 and 56,2174,False,False,no track either side,
+G019,Madhya Marg,edge of Sector Manimajra; outside the sectors; edge of Sector 26E,1876,False,False,no track either side,
+G020,Jan Marg,between Sectors 42 and 43; between Sectors 52 and 53,1389,False,False,no track either side,
+G021,Chandi Path,between Sectors 29 and 30,1330,False,False,no track either side,
+G022,,edge of Sector 26E,972,False,False,no track either side,
+G023,,between Sectors 26 and 26E; edge of Sector 26E,963,False,False,no track either side,
+G024,Purv Marg,between Sectors 28 and 26E; edge of Sector 26E,870,False,False,no track either side,
+G025,Purv Marg,edge of Sector 26E; between Sectors 28 and 26E,862,False,False,no track either side,
+G026,,edge of Sector 39,841,False,False,no track either side,
+G027,,between Sectors 50 and 63,810,False,False,no track either side,
+G028,,edge of Sector 56,804,False,False,no track either side,
+G029,Dakshin Marg,between Sectors 29 and 31; between Sectors 29 and 30,774,False,False,no track either side,
+G030,Udyan Path,between Sectors 41 and 42; between Sectors 53 and 54,680,False,False,no track either side,
+G031,,between Sectors 52 and 61,663,False,False,no track either side,
+G032,,between Sectors 52 and 61,647,False,False,no track either side,
+G033,Purv Marg,edge of Sector 29,626,False,False,no track either side,
+G034,Dakshin Marg,outside the sectors,615,False,False,no track either side,
+G035,Dakshin Marg,outside the sectors,608,False,False,no track either side,
+G036,,edge of Sector 49,473,False,False,no track either side,
+G037,,edge of Sector Manimajra,334,False,False,no track either side,
+G038,Madhya Marg,outside the sectors,258,False,False,no track either side,
+G039,,edge of Sector 48,254,False,False,no track either side,
+G040,,edge of Sector 51; between Sectors 50 and 51,232,False,False,no track either side,
+G041,,between Sectors 50 and 51; edge of Sector 51,213,False,False,no track either side,
+G042,,edge of Sector Manimajra,168,False,False,no track either side,
+G043,Uttar Marg,between Sectors 2 and 3,102,False,False,no track either side,
+G044,Himalaya Marg,between Sectors 21 and 22,88,False,False,no track either side,
+G045,Himalaya Marg,between Sectors 45 and 46; between Sectors 45 and 50; between Sectors 44 and 51; between Sectors 51 and 52,2684,True,False,track ends,
+G046,Purv Marg,between Sectors 31 and 47; edge of Sector 47; edge of Sector 48,1971,True,False,track ends,
+G047,NH5,between Sectors 41 and 42; between Sectors 42 and 53; between Sectors 42 and 43; between Sectors 43 and 52,1933,True,False,track ends,
+G048,NH5,between Sectors 43 and 44; between Sectors 43 and 52; between Sectors 42 and 43; between Sectors 42 and 53,1918,False,True,track ends,
+G049,Sarovar Path,edge of Sector 63; between Sectors 50 and 51; between Sectors 44 and 45,1695,False,True,track ends,
+G050,Madhya Marg,between Sectors 12 and 14; outside the sectors,1597,True,False,track ends,
+G051,Madhya Marg,between Sectors 12 and 14,1580,False,True,track ends,
+G052,,between Sectors 50 and 51,1555,True,False,track ends,
+G053,Uttar Marg,between Sectors 1 and 3; between Sectors 2 and 3; between Sectors 2 and Rajindra Park,1497,True,False,track ends,
+G054,Chandi Path,between Sectors 48 and 49,1354,False,True,track ends,
+G055,Chandi Path,between Sectors 48 and 49,1347,True,False,track ends,
+G056,,between Sectors 49 and 50,1344,False,True,track ends,
+G057,,between Sectors 49 and 50,1329,True,False,track ends,
+G058,Dakshin Marg,outside the sectors,1223,True,False,track ends,
+G059,Jan Marg,between Sectors 52 and 53,1222,False,True,track ends,
+G060,Jan Marg,between Sectors 16 and 17,1175,True,False,track ends,
+G061,Himalaya Marg,between Sectors 51 and 52; between Sectors 43 and 44,1164,False,True,track ends,
+G062,Himalaya Marg,between Sectors 17 and 18,1134,True,False,track ends,
+G063,Vigyan Path,between Sectors 3 and 10; between Sectors 2 and 11,1032,True,False,track ends,
+G064,,between Sectors 55 and 56; between Sectors 39 and 40,871,False,True,track ends,
+G065,,between Sectors 55 and 56,824,True,False,track ends,
+G066,Dakshin Marg,outside the sectors,818,False,True,track ends,
+G067,Chandi Path,between Sectors 31 and 32,779,True,False,track ends,
+G068,Vidya Marg,between Sectors 14 and 25,718,True,False,track ends,
+G069,Udyan Path,between Sectors 53 and 54,711,False,True,track ends,
+G070,,between Sectors 54 and 55,659,True,False,track ends,
+G071,Purv Marg,edge of Sector 48; between Sectors 47 and 48,616,False,True,track ends,
+G072,Vigyan Path,between Sectors 5 and 8,610,False,True,track ends,
+G073,,between Sectors 47 and 48,430,False,True,track ends,
+G074,Udyog Path,between Sectors 19 and 20,404,True,False,track ends,
+G075,Himalaya Marg,between Sectors 4 and 5,349,False,True,track ends,
+G076,Shanti Path,between Sectors 36 and 42,348,True,False,track ends,
+G077,,between Sectors 21 and 22,298,False,True,track ends,
+G078,Chandi Path,between Sectors 26 and 26E,296,False,True,track ends,
+G079,Jan Marg,edge of Sector 1,234,True,False,track ends,
+G080,Vigyan Path,between Sectors 6 and 26,118,False,True,track ends,
+G081,Udyog Path,between Sectors 28 and 29,108,True,False,track ends,
+G082,Dakshin Marg,between Sectors 22 and 23,108,False,True,track ends,
+G083,Udyog Path,between Sectors 28 and 29,107,False,True,track ends,
+G084,Himalaya Marg,between Sectors 43 and 44,104,True,False,track ends,
+G085,Dakshin Marg,between Sectors 22 and 23,101,False,True,track ends,
+G086,Dakshin Marg,between Sectors 20 and 21,65,False,True,track ends,

@@ -1,7 +1,7 @@
 """Ten places to look at first, by a fixed rule rather than one blended score.
 
 2 crash black spots on the 2023-2025 official list that can be placed on the map and have no track within 400 m
-3 longest breaks between two cycle tracks (both directions of a road counted as one place)
+3 longest breaks between two cycle tracks where Street View shows no path (both directions of a road counted as one place)
 3 zones planned as public space with the largest area now inside a campus, place of worship or building
 2 sectors with at least 1,000 people that rank worst on average for heat, tree cover and park area
 """
@@ -9,13 +9,13 @@ import geopandas as gpd, pandas as pd
 U = 32643; out = []
 def add(kind, place, why, check, g): out.append({"kind": kind, "place": place, "evidence": why, "check_first": check, "geometry": g.representative_point() if g.geom_type != "Point" else g})
 k = gpd.read_file("data/derived/crash_locations_reported.geojson").to_crs(U); k = k[k.source.str.contains("2026") & (k.track_pct_of_main_road_within_400m == 0)].sort_values(["deaths", "nearest_track_m"], ascending=False)
-for _, r in k.head(2).iterrows(): add("crash black spot", r.place, f"{r.deaths:.0f} deaths in 2023-2025; no cycle track mapped within 400 m, nearest {r.nearest_track_m / 1000:.1f} km away", "Which road users died, and whether an unmapped track exists", r.geometry)
-g = gpd.read_file("data/derived/cycle_gaps.geojson").to_crs(U); g = g[g.gap_type == "break between two tracks"].sort_values("length_m", ascending=False); used = []
+for _, r in k.head(2).iterrows(): add("crash black spot", r.place, f"{r.deaths:.0f} deaths in 2023-2025; no cycle track mapped within 400 m, nearest {r.nearest_track_m / 1000:.1f} km away; none seen in Street View near the junction", "Which road users died", r.geometry)
+g = gpd.read_file("data/derived/cycle_gaps.geojson").to_crs(U); g = g[(g.gap_type == "break between two tracks") & (g.street_view == "no path seen")].sort_values("length_m", ascending=False); used = []
 for _, r in g.iterrows():
     if len(used) == 3: break
     if any(r.geometry.distance(x) < 150 for x in used): continue
     used.append(r.geometry); w = r["where"].split("; "); w = next((x for x in w if x.startswith("between")), w[0])
-    add("cycle track break", f"{r.road or 'Unnamed road'}, {w}", f"{r.length_m:.0f} m of main road with no track mapped, between two stretches that have one", "Whether the track is missing or only unmapped", r.geometry)
+    add("cycle track break", f"{r.road or 'Unnamed road'}, {w}", f"{r.length_m:.0f} m of main road with no track mapped, between two stretches that have one; none seen on this side in Street View", "Walk it: only one or two points were looked at", r.geometry)
 o = gpd.read_file("data/derived/open_space_buildings.geojson").to_crs(U).sort_values("taken_m2", ascending=False)
 for _, r in o.head(3).iterrows(): add("planned open space in other use", f"Sector {r.sheet}, zone {r.zone_id}", f"{r.taken_m2 / 4046.856:.1f} of {r.area_acres:.1f} acres zoned public space now inside a campus, place of worship or building", "Allotment date; the zoning rules allow some educational and community buildings here", r.geometry)
 s = gpd.read_file("data/derived/sector_scores.geojson").to_crs(U); s = s[s.population_2001 >= 1000].copy()

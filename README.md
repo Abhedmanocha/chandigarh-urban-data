@@ -4,9 +4,9 @@ Public space, cycle tracks, shade, crashes, land use and zoning for Chandigarh, 
 
 **[Open the interactive map](https://abhedmanocha.github.io/chandigarh-urban-data/)**
 
-**In short:** a tenth of the land zoned as public space is now inside a campus, temple or other building. Cycle tracks stop and start again in sixteen places. The newest sectors have the least track and the fewest tall trees. Four in ten people killed on the roads in 2025 were walking.
+**In short:** a tenth of the land zoned as public space is now inside a campus, temple or other building. Cycle tracks stop and start again, with seven breaks that show no path in Street View. The newest sectors have the fewest tall trees. Four in ten people killed on the roads in 2025 were walking.
 
-None of this has been checked on the ground yet. Each section says what to verify before publishing.
+None of this has been checked on the ground yet. The cycle breaks and the ten places were [looked at by eye](metadata/street_view_check.csv) in Google Street View and Google Earth in December 2026. Each section says what to verify before publishing.
 
 ## What the data shows
 
@@ -23,21 +23,21 @@ None of this has been checked on the ground yet. Each section says what to verif
 
 ### 2. Cycle tracks stop and start again
 
-![Map of cycle tracks with sixteen breaks marked, and track share for each main road](outputs/cycle_breaks.png)
+![Map of cycle tracks with the breaks marked, and mapped track share for each main road](outputs/cycle_breaks.png)
 
-- 143 of 233 km of main road has a mapped track, counting each direction separately.
-- Sixteen breaks between two tracks add up to about 6 km. Closing them would join stretches that already exist.
-- The longest breaks, each about 700 m, are on Sukhna Path (two) and Pashchim Marg.
-- Purv Marg has the lowest share of the long named roads, about 30%.
+- OpenStreetMap shows 16 breaks between two tracks, about 6 km in all. Street View shows no path on seven of them (2.6 km), a path on part of three (2.0 km) and a path on three (1.1 km). Three are unclear.
+- The longest with no path seen are on Pashchim Marg by Sector 25 (about 700 m) and on Chandi Path between Sectors 29 and 30 (about 660 m).
+- At least 143 of 233 km of main road has a track, counting each direction separately. The real figure is higher, because the map misses some.
 
-*Before publishing:* visit the gap. It means OpenStreetMap shows no track; one may exist unmapped.
+*Before publishing:* walk the break. Only one or two points were looked at on each, some photos date from 2022, and a photo cannot show whether a path is officially a cycle track.
 
-### 3. The newest sectors have the least track and the fewest tall trees
+### 3. The newest sectors have the fewest tall trees
 
-![Cycle track, tree cover and park share for Phases I, II and III](outputs/phases.png)
+![Tree cover and park share for Phases I, II and III](outputs/phases.png)
 
-- Main roads beside Phase III sectors have track on 13% of their length, against 80% in Phase II.
 - Tree cover is 15% in Phase III and 27% in Phase I. Some of that gap is age, because the tree images are mostly from 2009 to 2020.
+
+**Correction, 29 December 2026:** this section used to say that Phase III has cycle track on 13% of its main roads, against 80% in Phase II. That is withdrawn. At 9 of 14 random Phase III spots where OpenStreetMap shows no track, Street View shows a path, one with a bicycle painted on it. The difference may be in the map, not the city.
 
 ### 4. Shade is uneven, and Sector 45 stands out
 
@@ -55,8 +55,8 @@ None of this has been checked on the ground yet. Each section says what to verif
 
 - In 2025, 35 of the 86 people killed were walking: [41%, against about 20% nationally](https://www.tribuneindia.com/news/chandigarh/accident-deaths-chandigarh-roads-second-safest-pedestrian-toll-a-concern/).
 - [Deaths fell](https://www.tribuneindia.com/news/chandigarh/460-dead-39-lakh-challans-issued-on-ut-roads-in-over-5-yrs/) from 96 in 2021 to 67 in 2023, then rose to 86 in 2025. Another 53 people died between 1 January and 16 August 2026.
-- Two of the [five busiest junctions counted](https://www.tribuneindia.com/news/chandigarh/5-chandigarh-intersections-take-maximum-traffic-load-413144), Tribune Chowk and Transport Chowk, are on Purv Marg, the road with the least track.
-- Two of four official black spots could be placed: Kalagram and Housing Board on Madhya Marg, five deaths each in 2023 to 2025. Neither has a mapped track within 400 m. This does not show cause.
+- Two of the [five busiest junctions counted](https://www.tribuneindia.com/news/chandigarh/5-chandigarh-intersections-take-maximum-traffic-load-413144), Tribune Chowk and Transport Chowk, are on Purv Marg.
+- Two of four official black spots could be placed: Kalagram and Housing Board on Madhya Marg, five deaths each in 2023 to 2025. Neither has a mapped track within 400 m, and Street View shows none near the junctions. This does not show cause.
 
 ### 6. Taller buildings are proposed where the city is thinnest
 
@@ -64,7 +64,7 @@ None of this has been checked on the ground yet. Each section says what to verif
 
 - In September 2026 the city approved taller, denser housing on vacant Phase III land: up to 30 m, with 2.5 times the floor space. It is **not in force yet** and [awaits the Union Home Ministry](https://www.tribuneindia.com/news/chandigarh/looking-back-at-2026-year-of-freehold-cheer-ramsar-glory-infrastructural-blues-for-city-beautiful).
 - 90% of built land in Phase III is under about 13 m today. Sectors 1 to 30 do not change.
-- Phase III already has the least cycle track, the fewest tall trees and the least mapped park.
+- Phase III already has the fewest tall trees and the least mapped park.
 - If all the named housing land filled at 250 people per acre, the extra sewage would slightly exceed today's spare treatment capacity. This is a what-if sum, not a forecast.
 
 *Before publishing:* read [the full note](docs/master_plan_changes.md), and check whether the ministry has notified the changes.
@@ -78,7 +78,9 @@ None of this has been checked on the ground yet. Each section says what to verif
 - Bus access is weakest in Sectors 48 (29%) and 49 (47%). The other Phase III sectors reach 93%.
 - Close is not the same as enough: 92% of homes in Sector 45 are near a park, yet the sector has about 0.2 sq m of it per person (2001 census).
 
-*Before publishing:* some gaps are in the map, not the city. Homes in Sectors 25, 52 and 55 look far from a park in OpenStreetMap, but the Master Plan map shows open space nearby. This also measures distance, not the quality of the walk. OpenStreetMap maps only about 80 km of footpath, so footpaths, crossings, gates and shade are not judged. The bus stops come from an unofficial build of CTU's timetable; check stops in Sectors 48 and 49 on the ground.
+*Before publishing:* some gaps are in the map, not the city. Homes in Sectors 25, 52 and 55 look far from a park in OpenStreetMap, but the Master Plan map shows open space nearby. This also measures distance, not the quality of the walk. OpenStreetMap maps only about 80 km of footpath, so footpaths, crossings, gates and shade are not judged. The bus stops come from an unofficial build of CTU's timetable; two stops at the edge of Sectors 48 and 49 were confirmed in Street View, and no shelter was seen on the road between them, though those photos are from 2022.
+
+**In progress:** until 13 January 2027 a [scheduled job](.github/workflows/bus-counts.yml) counts live buses at each stop, to compare with the timetable. Only counts are kept, on the `bus-counts` branch: no bus positions or number plates. Live bus data: CTU, via [reclaim.city](https://maps.reclaim.city/tricity/).
 
 ### 8. Ten places to look at first
 
@@ -151,7 +153,7 @@ All files are in `data/derived/`. Map layers are GeoJSON in WGS84, most with a C
 - **Changes to the Master Plan were approved in September 2026 but are not in force yet.** Land use tables and the land use map here show the plan without them. Sector 22 is not affected. See [docs/master_plan_changes.md](docs/master_plan_changes.md).
 - **Sector 22 plots show the 1953 zoning, not today's plots, use or building rules.** They are not a legal survey. Rows of houses sit within about 1 to 1.5 m of today's buildings at the median, measured across the row. Position along a row is less certain, by up to about 8 m on sheet 22-C.
 - **Public space zones are planning categories.** The old rules allowed some educational and community buildings on them. A building there is a change of use to look into, not proof of a breach.
-- **A cycle gap means no track in OpenStreetMap.** Check it on the ground first.
+- **A cycle gap means no track in OpenStreetMap,** which misses many. Use the `street_view` column, and do not compare track shares between sectors, phases or roads.
 - **Tree heights come from images mostly taken between 2009 and 2020,** so recent planting in newer sectors is missed. Heat is surface temperature at about 10:55 am, not air temperature.
 - **Crash and traffic figures are from news reports of official data.** The 2024 total was first reported as 81 deaths, then settled at 75. The 2024 pedestrian and cyclist counts date from the earlier figure. Junction counts were published in 2022 with no survey date.
 - **Zoning sheets show the plan on the date of each drawing.** Most sit within a few metres. 10-C may be off by 20 m; 10-B, 11-C and 23-A had few streets to match. Sheets 26, 32-B and 32-C were placed by hand from road junctions and printed dimensions, so allow 10 to 22 m. See `metadata/zoning_review.csv`.
