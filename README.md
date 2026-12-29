@@ -180,6 +180,7 @@ python scripts/16_places_to_fix.py
 python scripts/17_web_map.py
 python scripts/18_readme_charts.py
 python scripts/19_height_changes.py
+python scripts/20_social_cards.py
 ```
 
 `data/raw/` is never edited. `metadata/manifest.csv` records the URL, date, size and SHA-256 of each source file. OpenStreetMap changes daily, so a rebuild will give slightly different roads.
