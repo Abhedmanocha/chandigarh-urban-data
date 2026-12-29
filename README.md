@@ -58,7 +58,18 @@ None of this has been checked on the ground yet. Each section says what to verif
 - Two of the [five busiest junctions counted](https://www.tribuneindia.com/news/chandigarh/5-chandigarh-intersections-take-maximum-traffic-load-413144), Tribune Chowk and Transport Chowk, are on Purv Marg, the road with the least track.
 - Two of four official black spots could be placed: Kalagram and Housing Board on Madhya Marg, five deaths each in 2023 to 2025. Neither has a mapped track within 400 m. This does not show cause.
 
-### 6. Ten places to look at first
+### 6. Taller buildings are proposed where the city is thinnest
+
+![Building heights today against the proposed limit, and possible extra sewage against spare treatment capacity](outputs/height_changes.png)
+
+- In September 2026 the city approved taller, denser housing on vacant Phase III land: up to 30 m, with 2.5 times the floor space. It is **not in force yet** and [awaits the Union Home Ministry](https://www.tribuneindia.com/news/chandigarh/looking-back-at-2026-year-of-freehold-cheer-ramsar-glory-infrastructural-blues-for-city-beautiful).
+- 90% of built land in Phase III is under about 13 m today. Sectors 1 to 30 do not change.
+- Phase III already has the least cycle track, the fewest tall trees and the least mapped park.
+- If all the named housing land filled at 250 people per acre, the extra sewage would slightly exceed today's spare treatment capacity. This is a what-if sum, not a forecast.
+
+*Before publishing:* read [the full note](docs/master_plan_changes.md), and check whether the ministry has notified the changes.
+
+### 7. Ten places to look at first
 
 ![Map of ten places chosen by a fixed rule](outputs/ten_places.png)
 
@@ -106,7 +117,9 @@ All files are in `data/derived/`. Map layers are GeoJSON in WGS84, most with a C
 | `places_to_fix` | Ten places chosen by a fixed rule | Combined |
 | `sector22_plots` | 1,455 plots in Sector 22 with plot and postal numbers, area and 1953 limits | Zoning sheets 22-A to 22-D |
 | `sector22_use_zones`, `sector22_protected_trees` | Commercial, public building and public space zones, and protected trees | Zoning sheets 22-A to 22-D |
-| `master_plan_amendments_2026.csv` | Changes to the Master Plan approved in September 2026 | The Tribune |
+| `master_plan_amendments_2026.csv` | Changes to the Master Plan approved in September 2026, not yet in force | The Tribune |
+| `building_heights_by_sector.csv` | Estimated building heights in 2023 | Google Open Buildings |
+| `growth_scenario_2026.csv` | What-if people and sewage on the named housing land | Calculated from news reports and a tribunal filing |
 | `roads_osm` | Every road and path, with class, V-class and estimated width | OpenStreetMap, Microsoft |
 | `cycle_infrastructure_osm` | Cycle tracks and lanes, one row per side of road | OpenStreetMap |
 | `roads_bhuvan_nuis` | Older official road centrelines | Bhuvan NUIS (ISRO) |
@@ -120,7 +133,7 @@ All files are in `data/derived/`. Map layers are GeoJSON in WGS84, most with a C
 - **The land use map is a plan, not a survey.** It is undated, and shows some areas, such as IT Park Phase III, as already developed. Alignment is good inside the sector grid (90% of road points fall within 37 m of a mapped road). Near the city's outer edge it can be off by 100 m or more.
 - **Zoning values were read by script.** A blank means not found, not that no rule applies. 28 sheets are scans and have only a title. Check the linked sheet before relying on any value.
 - **Sector tables come from the September 2013 draft.** Phase totals are identical to the final plan, but individual rows have not been compared with the final annexures.
-- **The Master Plan was amended in September 2026.** Land use tables and the land use map here show the plan before that. Sector 22 is not affected. See [docs/master_plan_changes.md](docs/master_plan_changes.md).
+- **Changes to the Master Plan were approved in September 2026 but are not in force yet.** Land use tables and the land use map here show the plan without them. Sector 22 is not affected. See [docs/master_plan_changes.md](docs/master_plan_changes.md).
 - **Sector 22 plots show the 1953 zoning, not today's plots, use or building rules.** They are not a legal survey. Rows of houses sit within about 1 to 1.5 m of today's buildings at the median, measured across the row. Position along a row is less certain, by up to about 8 m on sheet 22-C.
 - **Public space zones are planning categories.** The old rules allowed some educational and community buildings on them. A building there is a change of use to look into, not proof of a breach.
 - **A cycle gap means no track in OpenStreetMap.** Check it on the ground first.
@@ -166,6 +179,7 @@ python scripts/15_sector_scores.py
 python scripts/16_places_to_fix.py
 python scripts/17_web_map.py
 python scripts/18_readme_charts.py
+python scripts/19_height_changes.py
 ```
 
 `data/raw/` is never edited. `metadata/manifest.csv` records the URL, date, size and SHA-256 of each source file. OpenStreetMap changes daily, so a rebuild will give slightly different roads.

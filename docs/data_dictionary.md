@@ -64,8 +64,14 @@ Plots 43 to 50 on sheet 22-A fall where there are no buildings today, beside the
 ## sector22_protected_trees
 Outlines of trees or groups of trees marked as protected in 1953. Trees near the join of two sheets can appear twice. This does not show which trees survive.
 
+## building_heights_by_sector.csv
+From satellite estimates on a 4 m grid, June 2023. Weighted by built area, not by number of buildings.
+
+## growth_scenario_2026.csv
+Arithmetic, not a forecast: acres x 250 people x sewage per person (232 million litres a day over 13 lakh people).
+
 ## master_plan_amendments_2026.csv
-`status` is approved, conditional, deferred or unchanged. All rows come from newspaper reports, not the official notification.
+`legal_status` says whether the change is in force. `status` is approved, conditional, deferred or unchanged. All rows come from newspaper reports, not the official notification.
 
 ## metadata/sector22_fit.json
 How each sheet was placed and how well it matches. `row_offset_*` is the gap between rows of plots and today's buildings, measured across the row.
