@@ -85,6 +85,10 @@ The administration publishes its zoning as separate drawings. Here 85 of them ar
 
 **[Open the map](https://abhedmanocha.github.io/chandigarh-urban-data/)**. It has four views: [lost public space](https://abhedmanocha.github.io/chandigarh-urban-data/#open), [the cycle network](https://abhedmanocha.github.io/chandigarh-urban-data/#cycle), [shade and heat](https://abhedmanocha.github.io/chandigarh-urban-data/#shade) and [the ten places](https://abhedmanocha.github.io/chandigarh-urban-data/#ten-places). To run it on your own computer, use `python -m http.server -d web`.
 
+### Sector map for your own article
+
+[Boundaries, data and pop-up text](outputs/datawrapper/README.md) for an interactive map in Datawrapper, which can be embedded in Substack and most news sites.
+
 ### More maps
 
 - [Existing land use, traced from the Master Plan](outputs/land_use.png)
