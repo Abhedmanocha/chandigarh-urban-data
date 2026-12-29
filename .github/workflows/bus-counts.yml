@@ -1,0 +1,43 @@
+name: Count live buses
+# Runs until 13 January 2027, then stops itself. Only counts are saved, on the bus-counts branch.
+on:
+  schedule:
+    - cron: "50 23 * * *"   # 05:20 IST
+    - cron: "20 5 * * *"    # 10:50 IST
+    - cron: "50 10 * * *"   # 16:20 IST
+  workflow_dispatch:
+    inputs:
+      minutes:
+        description: Minutes to record
+        default: "10"
+permissions:
+  contents: write
+jobs:
+  count:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      MINUTES: ${{ inputs.minutes || '325' }}
+    steps:
+      - id: d
+        run: if [ "$(date -u +%Y%m%d)" -le 20270113 ]; then echo "go=1" >> "$GITHUB_OUTPUT"; fi
+      - if: steps.d.outputs.go
+        uses: actions/checkout@v4
+      - if: steps.d.outputs.go
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - if: steps.d.outputs.go
+        run: pip install -q requests gtfs-realtime-bindings
+      - if: steps.d.outputs.go
+        run: python scripts/25_bus_counts.py "$MINUTES" /tmp/counts
+      - if: steps.d.outputs.go
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3; do
+            git fetch -q origin bus-counts && git checkout -q -B bus-counts origin/bus-counts || { git checkout -q --orphan bus-counts; git rm -rqf .; }
+            mkdir -p bus_counts && cp /tmp/counts/*.csv bus_counts/ && git add bus_counts
+            git commit -qm "Bus counts $(date -u +%F_%H%M)" && git push -q origin bus-counts && break
+            sleep 10
+          done
