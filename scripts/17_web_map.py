@@ -17,4 +17,6 @@ D = {"sectors": layer(s, ["sector", "phase", "tree_cover_pct", "green_pct", "sur
      "gaps": layer(g[g.gap_type == "break between two tracks"], ["gap_id", "road", "where", "length_m"], 2), "crash": layer(k, ["place", "deaths", "nearest_track_m"], 0),
      "traffic": layer(j, ["junction", "roads", "peak_hour_vehicles"], 0),
      "places": layer(t, ["id", "kind", "place", "evidence", "check_first"], 0), "byroad": pd.read_csv("data/derived/cycle_track_by_road.csv").query("carriageway_km > 6 and road != '(unnamed)'")[["road", "track_pct"]].sort_values("track_pct").to_dict("records"), "phases": pd.read_csv("data/derived/phase_comparison.csv").to_dict("records")}
+q = rd("walk_times_100m").to_crs(U); q["geometry"] = q.centroid; q = q.to_crs(4326)      # squares travel as centre points
+D["walk"] = [[round(a.x, 5), round(a.y, 5), int(p), int(sc), int(b)] for a, p, sc, b in zip(q.geometry, q.park_min, q.school_min, q.bus_min)]
 json.dump(D, open("web/data.json", "w"), separators=(",", ":"), allow_nan=False); print(os.path.getsize("web/data.json") // 1024, "KB", {a: len(b) for a, b in D.items()})

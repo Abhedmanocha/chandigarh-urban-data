@@ -106,3 +106,8 @@ Traffic volume divided by road capacity, from a 2009 study quoted in the Master 
 
 ## sector_scores
 `tree_cover_pct` is land under trees 3 m or taller. `green_pct` is land with a vegetation index of 0.4 or more in October-November 2026. `surface_temp_c` is the median of 24 clear April-June days, 2023-2026. `park_m2_per_person_2001` uses 2001 population and is blank below 1,000 people. `main_road_with_track_pct` covers main roads within 60 m of the sector.
+
+## walkability_by_sector and walk_times_100m
+Homes are buildings of 20 sq m or more on land the Master Plan map shows as residential, weighted by estimated floor area. Walks follow OpenStreetMap streets and paths at 4.8 km/h (10 minutes is 800 m); `slow` uses 3.6 km/h (600 m). `same_sector` counts only places reached without leaving the sector. `frequent_bus` is a stop with four or more buses an hour, all routes together, between 8 and 10 am. Parks are 1 acre or more and count as reached at any point within 25 m of a street, so a wall or locked gate would make the walk longer. Private streets are assumed open to walkers. Areas with fewer than 50 home buildings are left out of the table.
+
+In `walk_times_100m`, each 100 m square holds the median walk in minutes for the homes in it; 99 means none was reached.

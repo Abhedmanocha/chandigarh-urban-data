@@ -9,3 +9,5 @@ work/
 data/raw/architectural-control/*.pdf
 data/raw/overture/buildings_chandigarh.parquet
 data/raw/satellite/
+data/raw/gtfs/
+data/raw/overture/places_chandigarh.parquet

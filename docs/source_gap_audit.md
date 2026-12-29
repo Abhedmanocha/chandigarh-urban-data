@@ -16,6 +16,9 @@
 | Traffic counts by road | Only peak-hour figures for five junctions, and 2009 capacity ratios for nine roads | Chandigarh Traffic Police and the RITES mobility study |
 | Crash records with place and road user | Yearly totals and four black spots came from news reports; the police 2023 report did not download | Request the records from Chandigarh Traffic Police |
 | When campuses were allotted on public space | Satellite series starts in 2016, after most were built | Estate Office allotment records |
+| Shops and clinics | Too few are mapped to test walking access; the results were implausible, so they were left out | A street survey, or trade licence and clinic registers |
+| Footpaths and crossings | About 80 km of footpath and 72 crossings mapped city-wide | Ground survey |
+| Official bus stop list | Stops come from an unofficial timetable feed | Chandigarh Transport Undertaking |
 | Population by sector after 2001 | Per-person figures rest on 2001 | Census ward tables, or the next census |
 
 The live site no longer serves the Master Plan chapters: the old links return a general page. The copies used here are Internet Archive captures of the original chandigarh.gov.in files, pinned in `metadata/cmp2031_captures.csv`.

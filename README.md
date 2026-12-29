@@ -69,7 +69,18 @@ None of this has been checked on the ground yet. Each section says what to verif
 
 *Before publishing:* read [the full note](docs/master_plan_changes.md), and check whether the ministry has notified the changes.
 
-### 7. Ten places to look at first
+### 7. Parks and schools are close to home, buses less so
+
+![Map of walking minutes to the nearest bus stop, with the share of homes near a park, school and bus stop](outputs/walkability.png)
+
+- 97% of homes are within a 10 minute walk of a park and 98% of a school. For 94% and 96%, there is one inside their own sector, so no main road to cross. On this test, the original sector plan still works.
+- 91% are within 10 minutes of a bus stop, but only 29% within 5. At a slower pace (3.6 km/h) the 10 minute share falls to 69%.
+- Bus access is weakest in Sectors 48 (29%) and 49 (47%). The other Phase III sectors reach 93%.
+- Close is not the same as enough: 92% of homes in Sector 45 are near a park, yet the sector has about 0.2 sq m of it per person (2001 census).
+
+*Before publishing:* some gaps are in the map, not the city. Homes in Sectors 25, 52 and 55 look far from a park in OpenStreetMap, but the Master Plan map shows open space nearby. This also measures distance, not the quality of the walk. OpenStreetMap maps only about 80 km of footpath, so footpaths, crossings, gates and shade are not judged. The bus stops come from an unofficial build of CTU's timetable; check stops in Sectors 48 and 49 on the ground.
+
+### 8. Ten places to look at first
 
 ![Map of ten places chosen by a fixed rule](outputs/ten_places.png)
 
@@ -83,7 +94,7 @@ The administration publishes its zoning as separate drawings. Here 85 of them ar
 
 ### Interactive map
 
-**[Open the map](https://abhedmanocha.github.io/chandigarh-urban-data/)**. It has four views: [lost public space](https://abhedmanocha.github.io/chandigarh-urban-data/#open), [the cycle network](https://abhedmanocha.github.io/chandigarh-urban-data/#cycle), [shade and heat](https://abhedmanocha.github.io/chandigarh-urban-data/#shade) and [the ten places](https://abhedmanocha.github.io/chandigarh-urban-data/#ten-places). To run it on your own computer, use `python -m http.server -d web`.
+**[Open the map](https://abhedmanocha.github.io/chandigarh-urban-data/)**. It has five views: [lost public space](https://abhedmanocha.github.io/chandigarh-urban-data/#open), [the cycle network](https://abhedmanocha.github.io/chandigarh-urban-data/#cycle), [shade and heat](https://abhedmanocha.github.io/chandigarh-urban-data/#shade), [the ten-minute walk](https://abhedmanocha.github.io/chandigarh-urban-data/#walk) and [the ten places](https://abhedmanocha.github.io/chandigarh-urban-data/#ten-places). To run it on your own computer, use `python -m http.server -d web`.
 
 ### Sector map for your own article
 
@@ -181,6 +192,9 @@ python scripts/14_cycle_network.py
 python scripts/14b_traffic_and_crashes.py
 python scripts/15_sector_scores.py
 python scripts/16_places_to_fix.py
+python scripts/22_walk_sources.py
+python scripts/23_walkability.py
+python scripts/24_walk_chart.py
 python scripts/17_web_map.py
 python scripts/18_readme_charts.py
 python scripts/19_height_changes.py
@@ -197,6 +211,8 @@ python scripts/20_social_cards.py
 - Building footprints: [Overture Maps](https://docs.overturemaps.org/attribution/) (OpenStreetMap, Google and Microsoft), Open Database Licence.
 - Building change: [Open Buildings 2.5D Temporal](https://sites.research.google/gr/open-buildings/temporal/), Google, CC BY 4.0.
 - Tree height: Meta and World Resources Institute, CC BY 4.0.
+- Bus stops and timetable: CTU's published timetables, built into an [unofficial feed by reclaim.city](https://github.com/reclaimchennai/India_GTFS). No licence is stated, so the feed itself is not copied here.
+- Schools and other places: [Overture Maps](https://overturemaps.org) places and OpenStreetMap.
 - Heat: Landsat 8 and 9, U.S. Geological Survey. Greenness: contains modified Copernicus Sentinel data 2026.
 - Traffic counts and crashes: The Tribune, [17 July 2022](https://www.tribuneindia.com/news/chandigarh/5-chandigarh-intersections-take-maximum-traffic-load-413144), [22 June 2024](https://www.tribuneindia.com/news/chandigarh/road-crash-count-in-chandigarh-dips-by-over-20-632935), [30 August 2026](https://www.tribuneindia.com/news/chandigarh/460-dead-39-lakh-challans-issued-on-ut-roads-in-over-5-yrs/), [13 December 2026](https://www.tribuneindia.com/news/chandigarh/accident-deaths-chandigarh-roads-second-safest-pedestrian-toll-a-concern/), [6 January 2025](https://tribuneindia.com/news/chandigarh/fatal-crashes-up-22-last-yr-pedestrians-most-vulnerable), [22 February 2026](https://www.tribuneindia.com/news/chandigarh/one-life-lost-on-chandigarh-roads-every-4-days/) and [7 January 2017](https://www.tribuneindia.com/news/archive/features/3-years-15-spots-83-dead-347020). Facts only.
 - Bhuvan NUIS roads: via India Geodata, which lists them as CC0.
