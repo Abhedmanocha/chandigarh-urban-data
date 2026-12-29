@@ -15,7 +15,7 @@
   "coverage": "marla houses up to 70% (65% + up to 5%), FAR 2.00; one kanal 50%, FAR 1.50 up to 500 sq yd, 1.25 above",
   "dwelling_units_per_site": 1
  },
- "notes": "Scan; plot rows typed by eye. Marla houses are 32'-3\" high, one-kanal 35'. High Flats and E.W.S. housing (separate drawings) are not digitised. Date is handwritten (23/10/18). Title block says revised zoning plan superseding one dated 1976.",
+ "notes": "Scan; plot rows typed by eye. Marla houses are 32'-3\" high, one-kanal 35'. Housing sites with their own drawings are mapped as group housing zones, without plots. Date is handwritten (23/10/18). Title block says revised zoning plan superseding one dated 1976.",
  "rotation": [
   0
  ],
@@ -1663,6 +1663,54 @@
     [
      1613.3,
      1128.7
+    ]
+   ]
+  },
+  {
+   "use": "group housing",
+   "name": "High flats",
+   "ring": [
+    [
+     214.0,
+     100.9
+    ],
+    [
+     627.6,
+     100.9
+    ],
+    [
+     625.9,
+     472.7
+    ],
+    [
+     238.4,
+     471.0
+    ]
+   ]
+  },
+  {
+   "use": "group housing",
+   "name": "E.W.S. housing",
+   "ring": [
+    [
+     1715.1,
+     827.1
+    ],
+    [
+     2050.2,
+     834.0
+    ],
+    [
+     2025.7,
+     1132.5
+    ],
+    [
+     1893.1,
+     1237.2
+    ],
+    [
+     1713.3,
+     1233.7
     ]
    ]
   }

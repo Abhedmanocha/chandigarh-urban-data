@@ -189,5 +189,20 @@
   3
  ],
  "rules": {},
- "notes": "Zones and protected trees only (no numbered plots). The page is stored rotated 90 degrees, so the script's read.png does not line up with the drawing; coordinates in this config are unrotated page points. Zones traced by hand from the red boundary lines. 'Reserved for public building' area and the other diagonal hatch are reserved. Placement: scale about 1.22 m/pt and position from the V3/V4/V2 road centrelines (run with work/tmp/b6/run_fixed.py 32-B). Protected trees are drawn as hatched blobs; the script's read_trees turns them into fan shapes, so run_fixed.py fills the hatching instead."
+ "notes": "Zones and protected trees only (no numbered plots). The page is stored rotated 90 degrees, so the script's read.png does not line up with the drawing; coordinates in this config are unrotated page points. Zones traced by hand from the red boundary lines. 'Reserved for public building' area and the other diagonal hatch are reserved. Placement is fixed: see \"fixed\".",
+ "fixed": {
+  "turn": 3,
+  "scale": 1.22,
+  "angle_deg": 306.5,
+  "sheet_point": [
+   429.5,
+   573
+  ],
+  "world": [
+   670405,
+   3398406
+  ],
+  "method": "scale and position from road centrelines"
+ },
+ "hatched_trees": true
 }

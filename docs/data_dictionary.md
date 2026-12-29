@@ -71,7 +71,7 @@ Outlines of trees or groups of trees marked as protected in 1953. Trees near the
 How each sheet was placed and how well it matches. `row_offset_*` is the gap between rows of plots and today's buildings, measured across the row.
 
 ## zoning_plots, zoning_use_zones, zoning_protected_trees
-Same meaning as the Sector 22 layers, for all sheets. `covered_today_pct` is the share of the plot's building zone under a footprint today. `street_crosses_today` marks plots a mapped street runs through. `use` on zones can also be institutional, reserved, government construction or group housing; `name` is a site name where the sheet prints one.
+Same meaning as the Sector 22 layers, for all sheets. `covered_today_pct` is the share of the plot's building zone under a footprint today. `street_crosses_today` marks plots a mapped street runs through. `use` on zones can also be institutional, reserved, recreational, government construction or group housing; `name` is a site name where the sheet prints one.
 
 ## zoning_sheet_quality.csv
 `m_per_point` is the drawing scale, `street_points_inside_plots_pct` the share of street points that fall inside plots (lower is better), `row_offset_median_m` the gap between plot rows and today's buildings. `numbers_skipped_in_range` counts plot numbers absent between the lowest and highest on a sheet; many sheets skip numbers on purpose.
@@ -90,7 +90,13 @@ Same meaning as the Sector 22 layers, for all sheets. `covered_today_pct` is the
 `gap_type` is a break between two tracks, a track that ends, or no track on either side. Each direction of a divided road is a separate row. `where` names the nearest sectors.
 
 ## crash_locations_reported, crash_totals_reported.csv
-Copied from news reports. Blank coordinates mean the place could not be located with confidence. The label for 2022 in the totals is inferred from the article's wording. 2025 comes from a different report, whose figures imply about 72 fatal crashes in 2024, not 78.
+Copied from news reports of official data. Blank coordinates mean the place could not be located with confidence. In the totals, `period` marks 2026 as a part year. `pedestrian_deaths` and `cyclist_deaths` come from other reports, named in `road_user_source`. The 2024 ones were counted when the year stood at 81 deaths, later settled at 75, so do not divide one by the other.
+
+## traffic_junction_counts_reported
+`peak_hour_vehicles` is as printed; the report gives no survey date. Kisan Bhawan Chowk has no coordinates because the two roads named in the report do not meet on the map.
+
+## road_volume_capacity_2009.csv
+Traffic volume divided by road capacity, from a 2009 study quoted in the Master Plan. 1 means full. Two roads are only described as above 1.
 
 ## sector_scores
 `tree_cover_pct` is land under trees 3 m or taller. `green_pct` is land with a vegetation index of 0.4 or more in October-November 2026. `surface_temp_c` is the median of 24 clear April-June days, 2023-2026. `park_m2_per_person_2001` uses 2001 population and is blank below 1,000 people. `main_road_with_track_pct` covers main roads within 60 m of the sector.

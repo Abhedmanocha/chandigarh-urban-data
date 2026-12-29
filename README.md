@@ -1,21 +1,82 @@
 # Chandigarh urban data
 
-Public space, cycle tracks, shade, roads, land use, population and zoning for Chandigarh, for research and journalism on its streets and open land. Built from official planning documents and open map data. Every file can be traced to a source and rebuilt with the scripts here.
+Public space, cycle tracks, shade, crashes, land use and zoning for Chandigarh, for research and journalism on its streets and open land. Built from official planning documents, satellite images and open map data. Every file can be traced to a source and rebuilt with the scripts here.
 
-![Land use polygons traced from the official Existing Land Use Plan](outputs/land_use.png)
+**In short:** a tenth of the land zoned as public space is now inside a campus, temple or other building. Cycle tracks stop and start again in sixteen places. The newest sectors have the least track and the fewest tall trees. Four in ten people killed on the roads in 2025 were walking.
 
-![Main roads and cycle tracks](outputs/roads_cycle.png)
+None of this has been checked on the ground yet. Each section says what to verify before publishing.
 
-![Sector 22 as zoned in 1953, over today's streets and buildings](outputs/sector22_zoning.png)
+## What the data shows
 
-## Main findings
+### 1. A tenth of the planned public space is in other use
 
-- **Lost public space.** 73 of 727 acres zoned as public space (10%) are now inside a school or college campus, a place of worship or another building. Sectors 35, 22 and 34 have the highest shares. Buildings alone cover about 5%, and that barely changed between 2016 and 2023.
-- **Broken cycle network.** 143 of 233 km of main road has a mapped track, counting each direction separately. Sixteen breaks between two tracks add up to about 6 km. Around Phase III sectors the share is 13%, against 80% in Phase II.
-- **Crashes.** Two of the four official black spots for 2023-2025 could be placed, both on Madhya Marg. Neither has a mapped track within 400 m. This does not show cause.
-- **Shade and heat.** Sector 45 is the clearest case: 13% tree cover and a surface about 1.4 C hotter than the typical sector.
+![Map of zoned public space, with zones that are at least 20% in other use in dark green, and the ten sectors with the highest share](outputs/lost_public_space.png)
 
-`web/index.html` is an interactive map of all this. Open it through a local server: `python -m http.server -d web`. Ten places to look at first are in `places_to_fix.csv`, each with what to check before publishing.
+- 75 of 750 acres zoned as public space now fall inside a school or college campus, a place of worship or another building.
+- Sector 35 has the highest share (34%), then Sectors 22 (31%), 34 (27%) and 19 (24%).
+- The largest single case is in Sector 35-D: 9.8 acres of a 14.8 acre green.
+- Little of it is recent. Buildings alone cover about 5% of this land, and yearly satellite estimates stay near 4% from 2016 to 2023.
+
+*Before publishing:* find out when the land was allotted. The old zoning rules allowed some educational and community buildings on public space, so this is change of use, not proof of a breach.
+
+### 2. Cycle tracks stop and start again
+
+![Map of cycle tracks with sixteen breaks marked, and track share for each main road](outputs/cycle_breaks.png)
+
+- 143 of 233 km of main road has a mapped track, counting each direction separately.
+- Sixteen breaks between two tracks add up to about 6 km. Closing them would join stretches that already exist.
+- The longest breaks, each about 700 m, are on Sukhna Path (two) and Pashchim Marg.
+- Purv Marg has the lowest share of the long named roads, about 30%.
+
+*Before publishing:* visit the gap. It means OpenStreetMap shows no track; one may exist unmapped.
+
+### 3. The newest sectors have the least track and the fewest tall trees
+
+![Cycle track, tree cover and park share for Phases I, II and III](outputs/phases.png)
+
+- Main roads beside Phase III sectors have track on 13% of their length, against 80% in Phase II.
+- Tree cover is 15% in Phase III and 27% in Phase I. Some of that gap is age, because the tree images are mostly from 2009 to 2020.
+
+### 4. Shade is uneven, and Sector 45 stands out
+
+![Maps of tree cover and surface temperature by sector](outputs/shade_heat.png)
+
+- Sector 45 has 13% tree cover, under 1% mapped park and a surface of 41.3 °C, about 1.4 °C hotter than the typical sector.
+- Sectors with more trees tend to be cooler (correlation -0.62). That is a pattern across sectors, not proof of cause.
+- Heat differs by only half a degree between phases, but by several degrees between single sectors.
+
+*Before publishing:* this is ground surface temperature at about 10:55 am, not air temperature.
+
+### 5. Pedestrians are four in ten road deaths
+
+![Road deaths from 2021 to 2025 and peak-hour vehicles at five junctions](outputs/crashes_traffic.png)
+
+- In 2025, 35 of the 86 people killed were walking: [41%, against about 20% nationally](https://www.tribuneindia.com/news/chandigarh/accident-deaths-chandigarh-roads-second-safest-pedestrian-toll-a-concern/).
+- [Deaths fell](https://www.tribuneindia.com/news/chandigarh/460-dead-39-lakh-challans-issued-on-ut-roads-in-over-5-yrs/) from 96 in 2021 to 67 in 2023, then rose to 86 in 2025. Another 53 people died between 1 January and 16 August 2026.
+- Two of the [five busiest junctions counted](https://www.tribuneindia.com/news/chandigarh/5-chandigarh-intersections-take-maximum-traffic-load-413144), Tribune Chowk and Transport Chowk, are on Purv Marg, the road with the least track.
+- Two of four official black spots could be placed: Kalagram and Housing Board on Madhya Marg, five deaths each in 2023 to 2025. Neither has a mapped track within 400 m. This does not show cause.
+
+### 6. Ten places to look at first
+
+![Map of ten places chosen by a fixed rule](outputs/ten_places.png)
+
+[`places_to_fix.csv`](data/derived/places_to_fix.csv) gives the evidence for each place and what to check.
+
+### Behind it: the zoning sheets, read plot by plot
+
+![Plots and use zones in 33 sectors](outputs/zoning.png)
+
+The administration publishes its zoning as separate drawings. Here 85 of them are turned into one map layer: 20,478 plots and 1,165 use zones in 33 sectors.
+
+### Open the interactive map
+
+Download the repository, run `python -m http.server -d web`, and open `http://localhost:8000`. It has four views: lost public space, the cycle network, shade and heat, and the ten places.
+
+### More maps
+
+- [Existing land use, traced from the Master Plan](outputs/land_use.png)
+- [Main roads and cycle tracks](outputs/roads_cycle.png)
+- [Sector 22 as zoned in 1953, over today's streets](outputs/sector22_zoning.png)
 
 ## What is here
 
@@ -31,12 +92,14 @@ All files are in `data/derived/`. Map layers are GeoJSON in WGS84, most with a C
 | `land_use_proposed_pockets.csv` | Proposed use in the 17 periphery pockets | Master Plan 2031, Table VII |
 | `population_by_sector_official.csv` | 2001 population and 2031 holding capacity | Master Plan annexures, 2013 draft |
 | `zoning_sheets.csv` | 147 zoning sheets: date, drawing number, coverage, floor area ratio, height | Department of Urban Planning |
-| `zoning_plots`, `zoning_use_zones`, `zoning_protected_trees` | 20,006 plots, 1,123 use zones and 2,151 protected trees in 31 sectors | 83 zoning sheets |
+| `zoning_plots`, `zoning_use_zones`, `zoning_protected_trees` | 20,478 plots, 1,165 use zones and 2,151 protected trees in 33 sectors | 85 zoning sheets |
 | `zoning_sheet_quality.csv` | How well each sheet fits today's streets and buildings | Zoning sheets, Overture |
 | `sector17_blocks` | Building blocks in Sector 17 | Layout plan |
 | `open_space_buildings` | Each public space zone: area, buildings, campuses, built share by year | Zoning, Overture, OpenStreetMap, Google |
 | `cycle_gaps`, `cycle_track_by_road.csv` | Stretches of main road with no mapped track; share by road | OpenStreetMap |
-| `crash_locations_reported`, `crash_totals_reported.csv` | Black spots and yearly totals as reported | The Tribune |
+| `crash_locations_reported`, `crash_totals_reported.csv` | Black spots, and yearly crashes, deaths and injuries, 2021 to August 2026 | Chandigarh Traffic Police and road ministry, via The Tribune |
+| `traffic_junction_counts_reported` | Peak-hour vehicles at five junctions | RITES, via The Tribune |
+| `road_volume_capacity_2009.csv` | How full nine main roads were | Master Plan 2031, traffic chapter |
 | `sector_scores`, `phase_comparison.csv` | Trees, greenness, heat, parks, tracks and building cover by sector and phase | Combined |
 | `places_to_fix` | Ten places chosen by a fixed rule | Combined |
 | `sector22_plots` | 1,455 plots in Sector 22 with plot and postal numbers, area and 1953 limits | Zoning sheets 22-A to 22-D |
@@ -57,12 +120,11 @@ All files are in `data/derived/`. Map layers are GeoJSON in WGS84, most with a C
 - **Sector tables come from the September 2013 draft.** Phase totals are identical to the final plan, but individual rows have not been compared with the final annexures.
 - **The Master Plan was amended in September 2026.** Land use tables and the land use map here show the plan before that. Sector 22 is not affected. See [docs/master_plan_changes.md](docs/master_plan_changes.md).
 - **Sector 22 plots show the 1953 zoning, not today's plots, use or building rules.** They are not a legal survey. Rows of houses sit within about 1 to 1.5 m of today's buildings at the median, measured across the row. Position along a row is less certain, by up to about 8 m on sheet 22-C.
-
 - **Public space zones are planning categories.** The old rules allowed some educational and community buildings on them. A building there is a change of use to look into, not proof of a breach.
 - **A cycle gap means no track in OpenStreetMap.** Check it on the ground first.
 - **Tree heights come from images mostly taken between 2009 and 2020,** so recent planting in newer sectors is missed. Heat is surface temperature at about 10:55 am, not air temperature.
-- **Crash figures are from news reports, and they conflict.** One report gives 78 fatal crashes in 2024; another implies about 72.
-- **Zoning sheets show the plan on the date of each drawing.** Most sit within a few metres. 10-C may be off by 20 m; 10-B, 11-C and 23-A had few streets to match. Sheets 26, 32-B, 32-C and 42-B are left out. See `metadata/zoning_review.csv`.
+- **Crash and traffic figures are from news reports of official data.** The 2024 total was first reported as 81 deaths, then settled at 75. The 2024 pedestrian and cyclist counts date from the earlier figure. Junction counts were published in 2022 with no survey date.
+- **Zoning sheets show the plan on the date of each drawing.** Most sit within a few metres. 10-C may be off by 20 m; 10-B, 11-C and 23-A had few streets to match. Sheets 26, 32-B and 32-C were placed by hand from road junctions and printed dimensions, so allow 10 to 22 m. See `metadata/zoning_review.csv`.
 
 What is missing is listed in [docs/source_gap_audit.md](docs/source_gap_audit.md).
 
@@ -97,9 +159,11 @@ python scripts/11_zoning_merge.py
 python scripts/12_satellite.py          # about 1 GB read, no account needed
 python scripts/13_open_space.py
 python scripts/14_cycle_network.py
+python scripts/14b_traffic_and_crashes.py
 python scripts/15_sector_scores.py
 python scripts/16_places_to_fix.py
 python scripts/17_web_map.py
+python scripts/18_readme_charts.py
 ```
 
 `data/raw/` is never edited. `metadata/manifest.csv` records the URL, date, size and SHA-256 of each source file. OpenStreetMap changes daily, so a rebuild will give slightly different roads.
@@ -113,7 +177,7 @@ python scripts/17_web_map.py
 - Building change: [Open Buildings 2.5D Temporal](https://sites.research.google/gr/open-buildings/temporal/), Google, CC BY 4.0.
 - Tree height: Meta and World Resources Institute, CC BY 4.0.
 - Heat: Landsat 8 and 9, U.S. Geological Survey. Greenness: contains modified Copernicus Sentinel data 2026.
-- Crashes: The Tribune, [6 January 2025](https://tribuneindia.com/news/chandigarh/fatal-crashes-up-22-last-yr-pedestrians-most-vulnerable), [22 February 2026](https://www.tribuneindia.com/news/chandigarh/one-life-lost-on-chandigarh-roads-every-4-days/) and [7 January 2017](https://www.tribuneindia.com/news/archive/features/3-years-15-spots-83-dead-347020). Facts only.
+- Traffic counts and crashes: The Tribune, [17 July 2022](https://www.tribuneindia.com/news/chandigarh/5-chandigarh-intersections-take-maximum-traffic-load-413144), [22 June 2024](https://www.tribuneindia.com/news/chandigarh/road-crash-count-in-chandigarh-dips-by-over-20-632935), [30 August 2026](https://www.tribuneindia.com/news/chandigarh/460-dead-39-lakh-challans-issued-on-ut-roads-in-over-5-yrs/), [13 December 2026](https://www.tribuneindia.com/news/chandigarh/accident-deaths-chandigarh-roads-second-safest-pedestrian-toll-a-concern/), [6 January 2025](https://tribuneindia.com/news/chandigarh/fatal-crashes-up-22-last-yr-pedestrians-most-vulnerable), [22 February 2026](https://www.tribuneindia.com/news/chandigarh/one-life-lost-on-chandigarh-roads-every-4-days/) and [7 January 2017](https://www.tribuneindia.com/news/archive/features/3-years-15-spots-83-dead-347020). Facts only.
 - Bhuvan NUIS roads: via India Geodata, which lists them as CC0.
 - Master Plan 2031 and zoning sheets: Chandigarh Administration. The zoning sheets are marked copyright. The PDFs are linked in the manifest, not copied here. No open licence was found for these documents, so check before reusing the traced land use or Sector 22 layers commercially.
 

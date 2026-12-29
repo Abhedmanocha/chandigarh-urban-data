@@ -327,7 +327,7 @@
    ]
   },
   {
-   "use": "public space",
+   "use": "recreational",
    "ring": [
     [
      116,
@@ -373,7 +373,8 @@
      171,
      169
     ]
-   ]
+   ],
+   "name": "Recreational zone"
   },
   {
    "use": "government construction",
@@ -427,6 +428,20 @@
   }
  ],
  "rules": {},
- "notes": "Covers sectors 26 and 26E (east of junction 43 side). Scale printed 320 ft to an inch. Plots are commercial/institutional sites labelled C-n (numbers typed in as labels: text uses soft hyphens/no-break spaces). Several sites share one C label (C-1, C-5, C-9, C-12, C-20, C-22). E-2 to E-5 educational areas are zones (public building). Sheet has no height or coverage rules: sites follow architectural control sheets (table of drawing numbers on sheet). Reserved, recreational (public space) and government construction areas traced by hand. Placement is NOT from the script's street fit: the union of 26 and 26E overflows its 1024-cell search grid and the fit fails on these large sites (score below 0). Placed instead by a similarity fit to 4 road junctions read off the sheet (scale 4.63 m/pt, residuals 14-22 m); run with work/tmp/b6/run26.py. Running scripts/zoning_sheet.py 26 directly will not reproduce it.",
- "plot_ext": 2.2
+ "notes": "Covers sectors 26 and 26E (east of junction 43 side). Scale printed 320 ft to an inch. Plots are commercial/institutional sites labelled C-n (numbers typed in as labels: text uses soft hyphens/no-break spaces). Several sites share one C label (C-1, C-5, C-9, C-12, C-20, C-22). E-2 to E-5 educational areas are zones (public building). Sheet has no height or coverage rules: sites follow architectural control sheets (table of drawing numbers on sheet). Reserved, recreational (public space) and government construction areas traced by hand. Placement is fixed: see \"fixed\".",
+ "plot_ext": 2.2,
+ "fixed": {
+  "sheet_point": [
+   190.92499999999998,
+   402.25
+  ],
+  "world": [
+   673116.5,
+   3400690.5
+  ],
+  "scale": 4.6326,
+  "angle_deg": 310.342,
+  "turn": 3,
+  "method": "similarity fit to 4 road junctions, residuals 14 to 22 m"
+ }
 }

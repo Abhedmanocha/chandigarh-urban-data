@@ -74,4 +74,3 @@ for n, d, k, src, p in X:
     K.append(row)
 K = gpd.GeoDataFrame(K, crs=U); K.to_crs(4326)[K.geometry.notna()].to_file("data/derived/crash_locations_reported.geojson", COORDINATE_PRECISION=5); q = K.to_crs(4326); K["longitude"] = [g.x.__round__(5) if g else None for g in q.geometry]; K["latitude"] = [g.y.__round__(5) if g else None for g in q.geometry]
 K.drop(columns="geometry").to_csv("data/derived/crash_locations_reported.csv", index=False); print(K.drop(columns=["geometry", "source"]).to_string())
-pd.DataFrame([(2022, 79, 83, 23, None), (2023, 64, 67, 28, None), (2024, 78, 81, 27, 7), (2025, 83, 86, None, None)], columns=["year", "fatal_crashes", "deaths", "pedestrian_deaths", "cyclist_deaths"]).assign(source=["The Tribune, 6 Jan 2025"] * 3 + ["The Tribune, 22 Feb 2026"]).to_csv("data/derived/crash_totals_reported.csv", index=False)

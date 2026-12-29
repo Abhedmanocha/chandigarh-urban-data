@@ -240,5 +240,20 @@
   3
  ],
  "rules": {},
- "notes": "Zones and protected trees only (plus one unnumbered 'Site for SSK', not extracted). The page is stored rotated 90 degrees, so the script's read.png does not line up; coordinates here are unrotated page points. Site ABCD changed from educational to institutional (memo 14.8.2003). Zones traced by hand. Scale 1.458 m/pt from printed 582' and 287' dimensions; position from the V5 bend, checked against the V3/V4 junction (about 10 m) (run with work/tmp/b6/run_fixed.py 32-C). Protected trees are drawn as hatched blobs; the script's read_trees turns them into fan shapes, so run_fixed.py fills the hatching instead."
+ "notes": "Zones and protected trees only (plus one unnumbered 'Site for SSK', not extracted). The page is stored rotated 90 degrees, so the script's read.png does not line up; coordinates here are unrotated page points. Site ABCD changed from educational to institutional (memo 14.8.2003). Zones traced by hand. Placement is fixed: see \"fixed\".",
+ "fixed": {
+  "turn": 3,
+  "scale": 1.458,
+  "angle_deg": 306.5,
+  "sheet_point": [
+   247.7,
+   544.9
+  ],
+  "world": [
+   669804,
+   3398230
+  ],
+  "method": "scale and position from road centrelines and printed dimensions"
+ },
+ "hatched_trees": true
 }

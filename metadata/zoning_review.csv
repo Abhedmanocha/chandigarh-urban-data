@@ -16,11 +16,11 @@ sheet,include,note
 10-D,yes,
 11-A,yes,
 11-B,yes,
-11-C,yes,position from neighbour labels; runner-up fit close; cultural zone not traced
+11-C,yes,position from neighbour labels; runner-up fit close
 11-D,yes,
 15-A,yes,
 15-B,yes,
-15-C,yes,about 12 plots not read
+15-C,yes,no plots with odd numbers 41 to 63
 15-D,yes,
 16-A,yes,
 16-D,yes,
@@ -43,7 +43,7 @@ sheet,include,note
 22-D,yes,scale confirmed from printed setbacks (0.906 m per point)
 23-A,yes,single row; position from printed road spacing
 23-D,yes,
-26,no,sheet boundary does not match the sector outline; no reliable position
+26,yes,"placed from 4 road junctions, residuals 14 to 22 m"
 27-A,yes,
 27-B,yes,
 27-D,yes,
@@ -54,8 +54,8 @@ sheet,include,note
 29-C,yes,small sheet; position from labels
 30-A,yes,position from labels
 32-A,yes,
-32-B,no,no plots on the sheet; position not reliable
-32-C,no,no plots on the sheet; position not reliable
+32-B,yes,zones only; placed from road centrelines
+32-C,yes,zones only; scale from printed 582 ft dimension; about 10 m uncertainty
 32-D,yes,
 33-A,yes,
 33-B,yes,
@@ -85,3 +85,4 @@ sheet,include,note
 40-D,yes,housing blocks entered as group housing
 46-A,yes,
 46-B,yes,
+42-B,yes,village Attawa is not zoned on the sheet

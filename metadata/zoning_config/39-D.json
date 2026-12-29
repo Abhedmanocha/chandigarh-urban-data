@@ -121,7 +121,73 @@
      367
     ]
    ]
+  },
+  {
+   "use": "group housing",
+   "name": "Block A",
+   "ring": [
+    [
+     257.1,
+     276.0
+    ],
+    [
+     326.2,
+     276.0
+    ],
+    [
+     326.2,
+     318.6
+    ],
+    [
+     257.1,
+     318.6
+    ]
+   ]
+  },
+  {
+   "use": "group housing",
+   "name": "Block B",
+   "ring": [
+    [
+     257.1,
+     326.5
+    ],
+    [
+     338.5,
+     326.5
+    ],
+    [
+     338.5,
+     369.1
+    ],
+    [
+     257.1,
+     369.1
+    ]
+   ]
+  },
+  {
+   "use": "group housing",
+   "name": "Block C",
+   "ring": [
+    [
+     403.9,
+     196.2
+    ],
+    [
+     482.6,
+     196.2
+    ],
+    [
+     482.6,
+     251.6
+    ],
+    [
+     403.9,
+     251.6
+    ]
+   ]
   }
  ],
- "notes": "3027-3148 except 3061 and 3081, which are overprinted with a dense red hatch (probably a later earmarking, sheet note mentions an SSK site) that splits the plot outline, so they are not extracted. Blocks A, B, C (group housing, unnumbered) not mapped. Plot numbers 3001-3026 and 3149-3184 in the sheet table are not drawn as plots."
+ "notes": "3027-3148 except 3061 and 3081, which are overprinted with a dense red hatch (probably a later earmarking, sheet note mentions an SSK site) that splits the plot outline, so they are not extracted. Blocks A, B, C are mapped as group housing zones. Plot numbers 3001-3026 and 3149-3184 in the sheet table are not drawn as plots."
 }

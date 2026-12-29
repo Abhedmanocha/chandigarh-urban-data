@@ -1,0 +1,12 @@
+{
+"type": "FeatureCollection",
+"name": "traffic_junction_counts_reported",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"xy_coordinate_resolution": 1e-05,
+"features": [
+{ "type": "Feature", "properties": { "junction": "Tribune Chowk", "roads": "Purv Marg and Dakshin Marg", "peak_hour_vehicles": 12590, "note": null, "source": "The Tribune, 17 Jul 2022, quoting the RITES interim report", "url": "https://www.tribuneindia.com/news/chandigarh/5-chandigarh-intersections-take-maximum-traffic-load-413144" }, "geometry": { "type": "Point", "coordinates": [ 76.79002, 30.70394 ] } },
+{ "type": "Feature", "properties": { "junction": "Gurdwara Chowk", "roads": "Sukhna Path and Dakshin Marg", "peak_hour_vehicles": 12061, "note": null, "source": "The Tribune, 17 Jul 2022, quoting the RITES interim report", "url": "https://www.tribuneindia.com/news/chandigarh/5-chandigarh-intersections-take-maximum-traffic-load-413144" }, "geometry": { "type": "Point", "coordinates": [ 76.77847, 30.71476 ] } },
+{ "type": "Feature", "properties": { "junction": "Transport Chowk", "roads": "Purv Marg and Madhya Marg", "peak_hour_vehicles": 11921, "note": null, "source": "The Tribune, 17 Jul 2022, quoting the RITES interim report", "url": "https://www.tribuneindia.com/news/chandigarh/5-chandigarh-intersections-take-maximum-traffic-load-413144" }, "geometry": { "type": "Point", "coordinates": [ 76.81235, 30.71791 ] } },
+{ "type": "Feature", "properties": { "junction": "Housing Board Chowk", "roads": "Madhya Marg", "peak_hour_vehicles": 9510, "note": null, "source": "The Tribune, 17 Jul 2022, quoting the RITES interim report", "url": "https://www.tribuneindia.com/news/chandigarh/5-chandigarh-intersections-take-maximum-traffic-load-413144" }, "geometry": { "type": "Point", "coordinates": [ 76.83741, 30.70823 ] } }
+]
+}

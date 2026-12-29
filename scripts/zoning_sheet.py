@@ -47,6 +47,8 @@ DEFAULT = dict(
     trees=True,
     scale_range=None,           # metres per point to search; None = from page size
     rotation=None,              # quarter turns to allow, e.g. [0, 1]; None = all four
+    fixed=None,                 # placement set by hand from printed junctions or dimensions: sheet_point, world (EPSG:32643), scale, angle_deg
+    hatched_trees=False,        # trees drawn as hatching, not outlines
     near=None,                  # [lon, lat, radius_m]: only accept placements centred here
     plot_use="residential",
     drawing_no=None, dated=None, rules={}, notes="")
@@ -208,6 +210,18 @@ def read_trees(C, P):
     return out
 
 
+def hatched_trees(C, P):
+    k = 6; x0, y0, x1, y1 = C["frame"]; im = np.zeros((int((y1 + 5) * k), int((x1 + 5) * k)), np.uint8)
+    for d in P:
+        c = d["color"]
+        if c and c[1] >= .55 and c[0] < .5 and c[2] < .6 and c[1] - c[0] > .25:
+            for a, b in d["seg"]:
+                if x0 < a[0] < x1 and y0 < a[1] < y1: cv2.line(im, (int(a[0] * k), int(a[1] * k)), (int(b[0] * k), int(b[1] * k)), 1, 2)
+    im = cv2.morphologyEx(im, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (11, 11)))
+    out = [Polygon(c[:, 0] / k).buffer(0).simplify(.3) for c in cv2.findContours(im, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)[0] if len(c) >= 4]
+    return [g for g in out if g.area > 6]
+
+
 class Place:
     AXIS = np.radians(36.7)   # direction of the city grid
 
@@ -310,7 +324,7 @@ def main(sid, fit=True):
     if C["frame"] is None: C["frame"] = guess_frame(page, P)
     W = page.rect.width
     if C["scale_range"] is None: C["scale_range"] = [.85, 1.32] if W < 800 or W < 1000 else [.325, .352]
-    rows, lost = read_plots(C, page, P); zones = read_zones(C, P, rows); trees = read_trees(C, P)
+    rows, lost = read_plots(C, page, P); zones = read_zones(C, P, rows); trees = hatched_trees(C, P) if C["hatched_trees"] else read_trees(C, P)
     cnt = collections.Counter(n for r in rows for n in r["number"]); have = {int(n) for n in cnt if n.isdigit()}
     rep = dict(sheet=sid, frame=[round(v) for v in C["frame"]], plots=len(rows), number_range=[min(have), max(have)] if have else None,
                missing_numbers=[i for i in range(min(have), max(have) + 1) if i not in have][:80] if have else [], repeated_numbers=[n for n, c in cnt.items() if c > 1][:80],
@@ -333,14 +347,18 @@ def main(sid, fit=True):
         M = Place(str(C["sector"]).split("+"))
         U = unary_union([r["plot"] for r in rows] if rows else [z["geom"] for z in zones])
         x0, y0, x1, y1 = U.bounds; ctr = np.array([(x0 + x1) / 2, (y0 + y1) / 2])
-        cand = M.coarse(C, U, ctr)
+        F = C["fixed"]; cand = [(0, 0, F["scale"], 0, 0)] if F else M.coarse(C, U, ctr)
         if not cand: rep["fit"] = "no placement inside the sector"
         else:
             pick = []
             for c in cand:
                 if sum(c[1] == p[1] and np.hypot(c[3] - p[3], c[4] - p[4]) < 25 for p in pick) < 2: pick.append(c)
                 if len(pick) == 14: break
-            best = M.fine(C, U, ctr, pick)
+            if F:
+                th = np.radians(F["angle_deg"]); at = np.array(F["world"]) + M.rot(F["scale"], th) @ (ctr - np.array(F["sheet_point"]))
+                X = (np.linalg.inv(M.rot(F["scale"], th)) @ (M.pts - at).T).T + ctr; near = [U.contains(Point(q)) for q in X if x0 < q[0] < x1 and y0 < q[1] < y1]
+                best = [dict(score=None, turn=F.get("turn"), scale=F["scale"], rot=float(th), t=[float(v) for v in at], streets=len(near), inside=round(100 * float(np.mean(near)), 1), method=F["method"])]
+            else: best = M.fine(C, U, ctr, pick)
             for b in best[:4]:
                 A = M.rot(b["scale"], b["rot"]); f = lambda xy: (A @ (np.asarray(xy, float)[:, :2] - ctr).T).T + b["t"]
                 Z = unary_union([Polygon(f(r["build"].exterior.coords)).buffer(.05) for r in rows]) if rows else None

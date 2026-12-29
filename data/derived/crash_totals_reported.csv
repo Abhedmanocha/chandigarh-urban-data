@@ -1,5 +1,7 @@
-year,fatal_crashes,deaths,pedestrian_deaths,cyclist_deaths,source
-2022,79,83,23.0,,"The Tribune, 6 Jan 2025"
-2023,64,67,28.0,,"The Tribune, 6 Jan 2025"
-2024,78,81,27.0,7.0,"The Tribune, 6 Jan 2025"
-2025,83,86,,,"The Tribune, 22 Feb 2026"
+year,period,crashes,fatal_crashes,deaths,injured,pedestrian_deaths,cyclist_deaths,road_user_source,source,url,note
+2021,full year,208,94,96,172,,,,"The Tribune, 30 Aug 2026 (Chandigarh Traffic Police data)",https://www.tribuneindia.com/news/chandigarh/460-dead-39-lakh-challans-issued-on-ut-roads-in-over-5-yrs/,
+2022,full year,237,79,83,203,23,,6 Jan 2025,"The Tribune, 30 Aug 2026 (Chandigarh Traffic Police data)",https://www.tribuneindia.com/news/chandigarh/460-dead-39-lakh-challans-issued-on-ut-roads-in-over-5-yrs/,
+2023,full year,182,64,67,171,28,,6 Jan 2025,"The Tribune, 30 Aug 2026 (Chandigarh Traffic Police data)",https://www.tribuneindia.com/news/chandigarh/460-dead-39-lakh-challans-issued-on-ut-roads-in-over-5-yrs/,"Injured from The Tribune, 22 Jun 2024"
+2024,full year,169,72,75,133,27,7,"6 Jan 2025; early count, made when the year's deaths stood at 81","The Tribune, 30 Aug 2026 (Chandigarh Traffic Police data)",https://www.tribuneindia.com/news/chandigarh/460-dead-39-lakh-challans-issued-on-ut-roads-in-over-5-yrs/,Crashes and injured from the road ministry report; an early 2025 article gave 78 fatal crashes and 81 deaths
+2025,full year,191,83,86,157,35,,"MoRTH Road Accidents in India 2025, in The Tribune, 13 Dec 2026","The Tribune, 30 Aug 2026 (Chandigarh Traffic Police data)",https://www.tribuneindia.com/news/chandigarh/460-dead-39-lakh-challans-issued-on-ut-roads-in-over-5-yrs/,
+2026,1 Jan to 16 Aug,118,49,53,96,,,,"The Tribune, 30 Aug 2026 (Chandigarh Traffic Police data)",https://www.tribuneindia.com/news/chandigarh/460-dead-39-lakh-challans-issued-on-ut-roads-in-over-5-yrs/,Part year
