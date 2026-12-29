@@ -64,14 +64,17 @@ for y in range(2016, 2024):
             for k, v in zip((2, 3), grab4(pre + s["uris"][0], (2, 3))): acc[k] = v if acc[k] is None else np.where(acc[k] == -9999, v, acc[k])
     save(n, [acc[3], acc[2]], 4)   # band 1 presence, band 2 height
 if not have("ndvi_2026"):
-    days = {}
+    days = {}   # the city lies across two tiles, 43RFP (south) and 43RFQ (north)
     for i in Client.open("https://earth-search.aws.element84.com/v1").search(collections=["sentinel-2-l2a"], bbox=LL, datetime="2026-10-01/2026-11-30", query={"eo:cloud_cover": {"lt": 1}}).items():
-        if i.id.split("_")[1] == "43RFP" and (i.properties.get("s2:nodata_pixel_percentage") or 0) < 5: days[i.id] = i
-    st = []
-    for i in days.values():
-        r, n = (grab(i.assets[b].href, 10, how=Resampling.bilinear, nodata=0) for b in ("red", "nir"))
-        off = 0 if i.properties.get("earthsearch:boa_offset_applied") else 1000
-        r, n = r - off, n - off; st.append(np.where((r > -5000) & (n + r > 0), (n - r) / (n + r), np.nan))
+        if (i.properties.get("s2:nodata_pixel_percentage") or 0) < 5: days.setdefault(i.id.split("_")[2], {})[i.id.split("_")[1]] = i
+    days = {d: v for d, v in days.items() if len(v) == 2}; st = []
+    for v in days.values():
+        m = None
+        for i in v.values():
+            r, n = (grab(i.assets[b].href, 10, how=Resampling.bilinear, nodata=0) for b in ("red", "nir"))
+            off = 0 if i.properties.get("earthsearch:boa_offset_applied") else 1000
+            r, n = r - off, n - off; x = np.where((r > -5000) & (n + r > 0), (n - r) / (n + r), np.nan); m = x if m is None else np.where(np.isnan(m), x, m)
+        st.append(m)
     save("ndvi_2026", [np.nan_to_num(np.nanmedian(st, 0), nan=-9999)], 10); print("Sentinel-2 days", sorted(days))
 if not have("surface_temp"):
     tok = json.load(urllib.request.urlopen("https://planetarycomputer.microsoft.com/api/sas/v1/token/landsat-c2-l2"))["token"]

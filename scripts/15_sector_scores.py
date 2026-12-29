@@ -7,8 +7,9 @@ U = 32643
 s = gpd.read_file("data/derived/sectors.geojson").to_crs(U)[["sector", "phase", "area_km2", "geometry"]]
 def stat(name, f, band=1):
     with rasterio.open(f"data/raw/satellite/{name}.tif") as d: a = d.read(band).astype("float32"); a[a == d.nodata] = np.nan; T, sh = d.transform, d.shape
-    lab = rasterize([(g, i + 1) for i, g in enumerate(s.geometry)], sh, transform=T, dtype="int16"); out = []
-    ok = ~np.isnan(a)
+    lab = rasterize([(g, i + 1) for i, g in enumerate(s.geometry)], sh, transform=T, dtype="int16")
+    ok = ~np.isnan(a); full = np.bincount(lab.ravel(), minlength=len(s) + 1)[1:]; seen = np.bincount(lab[ok], minlength=len(s) + 1)[1:]
+    assert (seen >= .98 * full).all(), f"{name} does not cover every sector"
     if f is None:
         n = np.bincount(lab[ok], minlength=len(s) + 1)[1:]; return np.bincount(lab[ok], a[ok], minlength=len(s) + 1)[1:] / np.maximum(n, 1)
     n = np.bincount(lab[ok], minlength=len(s) + 1)[1:]; return 100 * np.bincount(lab[ok], f(a[ok]).astype(float), minlength=len(s) + 1)[1:] / np.maximum(n, 1)

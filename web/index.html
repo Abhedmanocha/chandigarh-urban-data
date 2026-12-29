@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Chandigarh public space and streets</title>
+<meta name="claude:search" content="Interactive map and findings on Chandigarh's streets and public space: planned open land now in other use, breaks in the cycle track network, shade and heat by sector, and ten places to look at first. Readers switch map views, zoom, tap areas for figures and read sources and limits.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15181a);--ink:light-dark(#16191b,#f0f0ec);--soft:light-dark(#565c60,#a9b0b3);--line:light-dark(#d5d8d9,#3a4043);--land:light-dark(#eceeed,#23282b);--road:light-dark(#a3a9ac,#5d666a);--yel:#ffcf1f;--track:light-dark(#257de0,#338ced);--gap:light-dark(#e0561a,#f07a3c);--open:light-dark(#8fd0b8,#2f7a66);--taken:light-dark(#006b54,#5fe0bf);--crash:light-dark(#16191b,#fff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Jost,"Century Gothic",Futura,sans-serif;overflow-x:clip}
+.w{max-width:1240px;margin:auto;padding:0 20px}
+header{background:var(--yel);color:#16191b;padding:28px 0 24px}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0 0 10px;font-weight:700;max-width:30ch;text-wrap:balance}
+header p{margin:0;max-width:68ch}
+h2{font-size:28px;line-height:1.15;margin:0 0 10px;font-weight:700;text-wrap:balance}
+section{padding:40px 0;border-top:1px solid var(--line)}p{max-width:68ch;margin:0 0 12px}.s{color:var(--soft);font-size:15px}
+nav{display:flex;flex-wrap:wrap;gap:8px;padding:16px 0}
+button,select{font:inherit;font-size:16px;min-height:44px;padding:6px 16px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:0;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}:focus-visible{outline:3px solid var(--track);outline-offset:2px}
+.m{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:24px;padding-bottom:36px}
+#box{position:relative;border:1px solid var(--line);height:min(74vh,680px);overflow:hidden}
+#map{width:100%;height:100%;display:block;touch-action:none}
+.z{position:absolute;right:10px;top:10px;display:grid;gap:6px}.z button{width:44px;padding:0;font-size:22px}
+#tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);padding:8px 11px;font-size:15px;line-height:1.35;max-width:270px;display:none}
+#side h2{font-size:25px}.big{font-size:46px;font-weight:700;line-height:1}
+.k{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px;margin:12px 0}.k i{display:inline-block;width:18px;height:12px;margin-right:6px;vertical-align:-1px}
+.b{display:grid;grid-template-columns:150px minmax(0,1fr) 92px;gap:4px 10px;align-items:center;font-size:15px;margin:3px 0}.b div{height:16px;background:var(--land)}.b div i{display:block;height:100%;border-radius:0 4px 4px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+table{border-collapse:collapse;width:100%;font-size:15.5px}th,td{text-align:left;padding:9px 12px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:500;color:var(--soft)}td.n,th.n{text-align:right}
+a{color:inherit;text-underline-offset:3px}ul{padding-left:20px;max-width:72ch;margin:0}li{margin:6px 0}
+@media(max-width:860px){.stack .c::before{content:'Check: ';font-weight:500}.m,.two{grid-template-columns:minmax(0,1fr)}#box{height:62vh}.b{grid-template-columns:112px minmax(0,1fr) 80px}
+.stack thead{display:none}.stack tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:2px 0}}
+</style></head><body>
+<header><div class="w"><h1>Planned open land now holds campuses, and cycle tracks stop short</h1>
+<p>Chandigarh’s zoning sheets, street maps and satellite images, compared sector by sector. For researchers and journalists; all the data is open.</p></div></header>
+<div class="w"><nav id="tabs" aria-label="Map views"></nav>
+<div class="m"><div id="box"><svg id="map" role="img" aria-label="Map of Chandigarh sectors"></svg><div class="z"><button id="zi" aria-label="Zoom in">+</button><button id="zo" aria-label="Zoom out">−</button></div><div id="tip"></div></div><div id="side" aria-live="polite"></div></div>
+<section><h2>A tenth of the land zoned as public space is now inside a campus, temple or building</h2><div class="two"><div><p>Across 31 mapped sectors, 73 of 727 zoned acres fall inside a school or college campus, a place of worship or another building. Buildings alone cover about 5% of the land that could be measured.</p><p>Little of the building is recent. Yearly satellite estimates show the built share of this land staying near 4% from 2016 to 2023. They cannot show when a campus was fenced.</p><p class="s">The old zoning rules allowed some educational and community buildings on public space. This measures change of use, not whether it was permitted.</p></div><div id="bo" aria-label="Share of zoned public space in other use, by sector"></div></div></section>
+<section><h2>Newer outer sectors have the least cycle track and the fewest tall trees</h2><div class="two"><div><p>Main roads around Phase III sectors (48 to 56, 61 and 63) have mapped track on 13% of their length, against 80% in Phase II.</p><p>Tall trees cover about 15% of Phase III and 27% of Phase I. Part of that gap is age: the tree height images date mostly from 2009 to 2020, so recent planting is missed.</p><p>Morning surface heat differs little between phases, by about half a degree. It varies far more between single sectors.</p></div><div id="bp"></div></div></section>
+<section><h2>Track cover by main road</h2><div class="two"><div><p>143 of 233 km of main road has a mapped track, counting each direction separately. Purv Marg has the lowest share of the city’s long named roads.</p><p class="s">“No track” means OpenStreetMap shows none. Some may exist but be unmapped, so check a gap on the ground before reporting it.</p></div><div id="br"></div></div></section>
+<section><h2>Ten places to look at first</h2><p>Chosen by a fixed rule: two crash black spots without a nearby track, the three longest breaks between tracks, the three planned open spaces with most land in other use, and the two populated sectors ranking worst for trees, parks and heat together.</p><table class="stack"><thead><tr><th>Place</th><th>What the data shows</th><th>Check before publishing</th></tr></thead><tbody id="tt"></tbody></table></section>
+<section><h2>What this cannot tell you</h2><ul>
+<li>Zoning sheets were placed on the map by matching streets. Most fit within a few metres; Sector 10-C may be off by 20 m. Zones were shrunk by 5 m before counting buildings.</li>
+<li>Crash figures come from news reports of official data, not the records themselves. Only two of the four black spots listed for 2023–2025 could be placed. A crash site without a track does not show that the missing track caused the deaths.</li>
+<li>Surface temperature is what a satellite sees at about 10:55 am, not air temperature.</li>
+<li>No open traffic counts were found. Population by sector is from 2001.</li></ul></section>
+<section><h2>Data and sources</h2><p>All tables, map layers and scripts are in the <a href="https://github.com/Abhedmanocha/chandigarh-urban-data">chandigarh-urban-data repository</a>.</p><p class="s">Zoning sheets and Master Plan 2031: Chandigarh Administration. Streets, tracks, parks and campuses: © OpenStreetMap contributors (ODbL). Buildings: Overture Maps; Google Open Buildings 2.5D Temporal (CC BY 4.0). Tree height: Meta and World Resources Institute (CC BY 4.0). Heat: Landsat 8 and 9, USGS. Greenness: contains modified Copernicus Sentinel data 2026. Crashes: <a href="https://www.tribuneindia.com/news/chandigarh/one-life-lost-on-chandigarh-roads-every-4-days/">The Tribune, 22 February 2026</a>.</p></section></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const K=Math.cos(30.73*Math.PI/180),pt=c=>[((c[0]-76.69)*K*8000).toFixed(1),((30.80-c[1])*8000).toFixed(1)];
+const line=a=>'M'+a.map(c=>pt(c).join()).join('L');
+const path=g=>{const c=g.coordinates;return{LineString:()=>line(c),MultiLineString:()=>c.map(line).join(''),Polygon:()=>c.map(r=>line(r)+'Z').join(''),MultiPolygon:()=>c.flat().map(r=>line(r)+'Z').join('')}[g.type]?.()||''};
+const views={open:'Lost public space',cycle:'Broken cycle network',shade:'Shade and heat','ten-places':'Ten places'};
+const M={tree_cover_pct:['Tree cover, 3 m and taller','%',['#e3efe4','#1c6b35']],green_pct:['Green land, October–November 2026','%',['#e3efe4','#1c6b35']],park_pct:['Mapped parks','%',['#e3efe4','#1c6b35']],surface_temp_c:['Surface temperature, April–June mornings',' °C',['#fdeee2','#a8320a']],built_2023_pct:['Land under buildings, 2023','%',['#e6eaf6','#2b3f8f']]};
+let D,view='open',met='tree_cover_pct',k=1;const svg=d3.select('#map'),G=svg.append('g');
+const zoom=d3.zoom().scaleExtent([1,30]).on('zoom',e=>{G.attr('transform',e.transform);k=e.transform.k;size()});
+const size=()=>G.selectAll('[data-r]').attr('r',function(){return this.dataset.r/k*u}).attr('stroke-width',2/k*u),fs=()=>G.selectAll('text').attr('font-size',function(){return this.dataset.f/Math.sqrt(k)*u});
+let u=1;zoom.on('end',fs);
+const tip=(e,h)=>{const t=$('tip'),b=$('box').getBoundingClientRect();t.innerHTML=h;t.style.display='block';const x=e.clientX-b.left,y=e.clientY-b.top;t.style.left=Math.max(4,Math.min(x+12,b.width-t.offsetWidth-6))+'px';t.style.top=Math.max(4,y+14+t.offsetHeight>b.height?y-t.offsetHeight-10:y+14)+'px'};
+const hide=()=>$('tip').style.display='none';
+const lay=(d,css,f)=>{const s=G.append('g').selectAll('path').data(d).join('path').attr('d',x=>path(x.g)).attr('vector-effect','non-scaling-stroke');for(const a in css)s.style(a,css[a]);f?hov(s,f):s.style('pointer-events','none');return s};
+const hov=(s,f)=>s.on('pointermove click',(e,d)=>tip(e,f(d.p))).on('pointerleave',hide);
+const dots=(d,r,fill,f,lab)=>{const s=G.append('g').selectAll('g').data(d).join('g').attr('transform',x=>`translate(${pt(x.g.coordinates)})`);s.append('circle').attr('data-r',r).style('fill',fill).style('stroke','var(--bg)');if(lab)s.append('text').text(x=>x.p.id).attr('data-f',13).attr('text-anchor','middle').attr('dy','.36em').style('fill','#16191b').style('font-weight',700);hov(s,f)};
+const key=a=>'<div class="k">'+a.map(([c,t])=>`<span><i style="background:${c}"></i>${t}</span>`).join('')+'</div>';
+function draw(){hide();G.selectAll('*').remove();
+ const col=M[met],v=D.sectors.map(d=>d.p[met]).filter(x=>x!=null),sc=d3.scaleLinear().domain(d3.extent(v)).range(col[2]).interpolate(d3.interpolateLab);
+ lay(D.sectors,{fill:d=>view=='shade'?sc(d.p[met]):'var(--land)',stroke:'var(--bg)','stroke-width':1.5},p=>view=='shade'?`<b>Sector ${esc(p.sector)}</b><br>${col[0]}: ${p[met]}${col[1]}<br>Trees ${p.tree_cover_pct}%, parks ${p.park_pct}%, surface ${p.surface_temp_c} °C`:`<b>Sector ${esc(p.sector)}</b>`);
+ if(view!='shade')lay(D.roads,{fill:'none',stroke:'var(--road)','stroke-width':view=='cycle'?2:1});
+ if(view=='open')lay(D.open,{fill:d=>d.p.taken_pct>=20?'var(--taken)':'var(--open)','fill-rule':'evenodd'},p=>`<b>Sheet ${esc(p.sheet)}</b>${p.sheet_year?', '+esc(p.sheet_year):''}<br>${p.area_acres} acres zoned public space<br>${p.taken_pct}% in other use${p.mapped_there_osm?'<br>'+esc(p.mapped_there_osm):''}`);
+ if(view=='cycle'||view=='ten-places')lay(D.tracks,{fill:'none',stroke:'var(--track)','stroke-width':2.5});
+ if(view=='cycle'){lay(D.gaps,{fill:'none',stroke:'var(--gap)','stroke-width':6},p=>`<b>${esc(p.road||'Unnamed road')}</b><br>${esc(p.where)}<br>${p.length_m} m with no mapped track`);dots(D.crash,8,'var(--crash)',p=>`<b>${esc(p.place)}</b><br>${p.deaths} deaths, 2023–2025<br>Nearest mapped track ${(p.nearest_track_m/1000).toFixed(1)} km`)}
+ if(view=='ten-places')dots(D.places,13,'var(--yel)',p=>`<b>${p.id}. ${esc(p.place)}</b><br>${esc(p.evidence)}`,1);
+ G.append('g').selectAll('text').data(D.sectors.filter(d=>/^\d+$/.test(d.p.sector))).join('text').text(d=>d.p.sector).attr('data-f',11).attr('text-anchor','middle').style('fill','var(--ink)').style('paint-order','stroke').style('stroke','var(--bg)').style('stroke-width',view=='shade'?2:0).style('opacity',view=='ten-places'?.55:.8).style('pointer-events','none').attr('transform',function(d){const a=(d.g.type=='Polygon'?d.g.coordinates[0]:d.g.coordinates[0][0]).map(pt),x=d3.extent(a,q=>+q[0]),y=d3.extent(a,q=>+q[1]);return`translate(${(x[0]+x[1])/2},${(y[0]+y[1])/2+3})`});
+ size();fs();side();
+ $('tabs').innerHTML=Object.entries(views).map(([a,b])=>`<button id="t-${a}" aria-pressed="${a==view}">${b}</button>`).join('');for(const a in views)$('t-'+a).onclick=()=>{view=a;history.replaceState(null,'','#'+a);draw()}}
+function side(){const c=M[met];$('side').innerHTML={
+ open:`<h2>Land planned as open, used as something else</h2><p class="big">73 acres</p><p>of 727 zoned as public space are now inside a campus, place of worship or building.</p>${key([['var(--taken)','20% or more in other use'],['var(--open)','Less than 20%']])}<p>Sector 35-D is the largest case: 9.8 of its 14.8-acre green is a school campus or building.</p><p class="s">Shown for the 31 sectors whose zoning sheets could be placed. Tap an area for details.</p>`,
+ cycle:`<h2>Sixteen breaks between two tracks</h2><p class="big">6 km</p><p>of main road with no mapped track, in stretches that have one at both ends. The longest are on Sukhna Path and Pashchim Marg.</p>${key([['var(--track)','Cycle track'],['var(--gap)','Break between tracks'],['var(--crash)','Crash black spot, 2023–2025']])}<p>Two official black spots on Madhya Marg, Kalagram and Housing Board, had five deaths each. The nearest mapped track is 1.7 and 2.7 km away.</p>`,
+ shade:`<h2>Shade is uneven</h2><label for="ms">Show</label> <select id="ms">${Object.entries(M).map(([a,b])=>`<option value="${a}" ${a==met?'selected':''}>${b[0]}</option>`).join('')}</select>${key([[c[2][0],d3.min(D.sectors,d=>d.p[met])+c[1]],[c[2][1],d3.max(D.sectors,d=>d.p[met])+c[1]]])}<p>Sector 45 stands out: 13% tree cover, under 1% mapped park, and a surface about 1.4 °C hotter than the typical sector.</p><p>Sector 6, by the lake, is the coolest at 36.4 °C.</p>`,
+ 'ten-places':`<h2>Ten places to look at first</h2><ol style="padding-left:24px;margin:0;font-size:16px">${D.places.map(d=>`<li>${esc(d.p.place)}</li>`).join('')}</ol>${key([['var(--track)','Cycle track']])}`}[view];
+ if($('ms'))$('ms').onchange=e=>{met=e.target.value;draw();$('ms').focus()}}
+const bars=(id,a,max,c)=>$(id).innerHTML=a.map(([n,v,t])=>`<div class="b"><span>${esc(n)}</span><div title="${esc(n)}: ${esc(t)}"><i style="width:${100*v/max}%;background:${c}"></i></div><span>${esc(t)}</span></div>`).join('');
+fetch('data.json').then(r=>r.json()).then(d=>{D=d;
+ const P=D.sectors.flatMap(s=>s.g.type=='Polygon'?s.g.coordinates[0]:s.g.coordinates.flat(2)).map(pt),x=d3.extent(P,q=>+q[0]),y=d3.extent(P,q=>+q[1]),w=x[1]-x[0]+30,h=y[1]-y[0]+30;svg.attr('viewBox',[x[0]-15,y[0]-15,w,h]);
+ const ro=new ResizeObserver(()=>{const b=$('box').getBoundingClientRect();u=Math.max(w/b.width,h/b.height);size();fs()});ro.observe($('box'));
+ zoom.translateExtent([[x[0]-200,y[0]-200],[x[1]+200,y[1]+200]]);svg.call(zoom);$('zi').onclick=()=>svg.call(zoom.scaleBy,1.7);$('zo').onclick=()=>svg.call(zoom.scaleBy,1/1.7);
+ const h0=()=>{const a=location.hash.slice(1);if(views[a])view=a;draw()};addEventListener('hashchange',h0);h0();
+ const o=D.sectors.map(s=>s.p).filter(p=>p.zoned_open_acres>5).sort((a,b)=>b.zoned_open_taken_pct-a.zoned_open_taken_pct).slice(0,10);bars('bo',o.map(p=>['Sector '+p.sector,p.zoned_open_taken_pct,p.zoned_open_taken_pct+'%']),100,'var(--taken)');
+ const f=(m,t,c,mx)=>`<p style="margin:14px 0 4px"><b>${t}</b></p>`+D.phases.map(p=>`<div class="b"><span>Phase ${p.phase}</span><div><i style="width:${100*p[m]/mx}%;background:${c}"></i></div><span>${Math.round(p[m])}%</span></div>`).join('');
+ $('bp').innerHTML=f('main_road_with_track_pct','Main road length with a cycle track','var(--track)',100)+f('tree_cover_pct','Tree cover, 3 m and taller','var(--taken)',100)+'<p class="s" style="margin-top:12px">Phase I: Sectors 1–30. Phase II: 31–47. Phase III: 48–56, 61 and 63.</p>';
+ bars('br',D.byroad.map(r=>[r.road,r.track_pct,Math.round(r.track_pct)+'%']),100,'var(--track)');
+ $('tt').innerHTML=D.places.map(d=>`<tr><td><b>${d.p.id}. ${esc(d.p.place)}</b></td><td>${esc(d.p.evidence)}</td><td class="c">${esc(d.p.check_first)}</td></tr>`).join('');
+}).catch(e=>{$('side').textContent='The map data did not load. Reload the page to try again.';console.error(e)});
+}
+</script></body></html>

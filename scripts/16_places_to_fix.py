@@ -19,7 +19,8 @@ for _, r in g.iterrows():
 o = gpd.read_file("data/derived/open_space_buildings.geojson").to_crs(U).sort_values("taken_m2", ascending=False)
 for _, r in o.head(3).iterrows(): add("planned open space in other use", f"Sector {r.sheet}, zone {r.zone_id}", f"{r.taken_m2 / 4046.856:.1f} of {r.area_acres:.1f} acres zoned public space now inside a campus, place of worship or building", "Allotment date; the zoning rules allow some educational and community buildings here", r.geometry)
 s = gpd.read_file("data/derived/sector_scores.geojson").to_crs(U); s = s[s.population_2001 >= 1000].copy()
+med = s[["surface_temp_c", "tree_cover_pct", "park_pct"]].median()
 s["rank"] = (s.surface_temp_c.rank(ascending=False) + s.tree_cover_pct.rank() + s.park_pct.rank()) / 3
-for _, r in s.sort_values("rank").head(2).iterrows(): add("heat and shade", f"Sector {r.sector}", f"Surface {r.surface_temp_c:.1f} C on clear April-June mornings, {r.tree_cover_pct:.0f}% tree cover, {r.park_pct:.0f}% park", "Street-level shade and air temperature", r.geometry)
+for _, r in s.sort_values("rank").head(2).iterrows(): add("little shade or park", f"Sector {r.sector}", f"{r.tree_cover_pct:.0f}% tree cover and {r.park_pct:.0f}% mapped park (typical sector {med.tree_cover_pct:.0f}% and {med.park_pct:.0f}%); surface {r.surface_temp_c:.1f} C on clear April-June mornings (typical {med.surface_temp_c:.1f} C)", "Street-level shade, air temperature, and whether parks are missing from the map", r.geometry)
 G = gpd.GeoDataFrame(out, crs=U); G.insert(0, "id", range(1, len(G) + 1)); G = G.to_crs(4326); G["longitude"] = G.geometry.x.round(5); G["latitude"] = G.geometry.y.round(5)
 G.to_file("data/derived/places_to_fix.geojson", COORDINATE_PRECISION=6); G.drop(columns="geometry").to_csv("data/derived/places_to_fix.csv", index=False); print(G.drop(columns="geometry").to_string())
