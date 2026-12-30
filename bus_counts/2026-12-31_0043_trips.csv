@@ -1,0 +1,3 @@
+date,trip_id,route_id,first_seen_hour,stops_passed
+2026-12-31,5673_0030,r24C,0,1
+2026-12-31,7590_0040,r38AB,0,1
