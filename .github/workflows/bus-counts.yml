@@ -2,14 +2,15 @@ name: Count live buses
 # Runs until 13 January 2027, then stops itself. Only counts are saved, on the bus-counts branch.
 on:
   schedule:
-    - cron: "50 23 * * *"   # 05:20 IST
-    - cron: "20 5 * * *"    # 10:50 IST
-    - cron: "50 10 * * *"   # 16:20 IST
+    - cron: "50 23,1,3,5,7,9,11,13,15 * * *"   # every two hours, 05:20 to 21:20 IST; GitHub often starts late, so extra starts wait in line
   workflow_dispatch:
     inputs:
       minutes:
         description: Minutes to record
         default: "10"
+concurrency:            # never more than one recorder; the next one waits
+  group: bus-counts
+  cancel-in-progress: false
 permissions:
   contents: write
 jobs:
@@ -30,14 +31,21 @@ jobs:
       - if: steps.d.outputs.go
         run: pip install -q requests gtfs-realtime-bindings
       - if: steps.d.outputs.go
-        run: python scripts/25_bus_counts.py "$MINUTES" /tmp/counts
-      - if: steps.d.outputs.go
         run: |
+          # record in rounds of up to an hour and save after each, so a dropped run loses little
+          cp scripts/25_bus_counts.py /tmp/count.py
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for i in 1 2 3; do
-            git fetch -q origin bus-counts && git checkout -q -B bus-counts origin/bus-counts || { git checkout -q --orphan bus-counts; git rm -rqf .; }
-            mkdir -p bus_counts && cp /tmp/counts/*.csv bus_counts/ && git add bus_counts
-            git commit -qm "Bus counts $(date -u +%F_%H%M)" && git push -q origin bus-counts && break
-            sleep 10
+          left=$MINUTES
+          while [ "$left" -gt 0 ]; do
+            now=$(TZ=Asia/Kolkata date +%H%M)
+            if [ "$GITHUB_EVENT_NAME" = schedule ] && { [ "$now" -ge 2245 ] || [ "$now" -lt 0500 ]; }; then echo "night, stopping"; break; fi
+            round=$(( left < 60 ? left : 60 )); left=$(( left - round ))
+            rm -rf /tmp/counts; python /tmp/count.py "$round" /tmp/counts || continue
+            for i in 1 2 3; do
+              git fetch -q origin bus-counts && git checkout -q -B bus-counts origin/bus-counts || { git checkout -q --orphan bus-counts; git rm -rqf .; }
+              mkdir -p bus_counts && cp /tmp/counts/*.csv bus_counts/ && git add bus_counts
+              git commit -qm "Bus counts $(date -u +%F_%H%M)" && git push -q origin bus-counts && break
+              sleep 10
+            done
           done
