@@ -1,0 +1,5 @@
+area,main_road_km,mapped_track_km,no_track_mapped_km,points,points_scored,path_seen_pct,path_seen_low,path_seen_high,asphalt_only_pct,mapped_share_pct,estimated_share_pct,estimated_low,estimated_high
+City,233.1,143.4,67.4,283,254,54,40,65,50,62,77,73,80
+Phase I,118.9,76.9,23.3,95,86,60,39,76,54,65,76,72,80
+Phase II,90.4,68.6,16.2,68,57,69,21,77,62,76,88,80,90
+Phase III,38.7,7.1,31.6,132,116,61,52,81,60,18,68,60,85

@@ -2,7 +2,7 @@
 
 | Gap | Why it matters | Next step |
 |---|---|---|
-| Official cycle track alignment | Published totals range from about 70 to 200 km and none come with a map. OpenStreetMap misses tracks, most of all in Phase III | Right to Information request to the UT Engineering Department |
+| Official cycle track alignment | Published totals range from about 70 to 200 km and none come with a map. OpenStreetMap misses tracks, most of all in Phase III; a December 2026 street survey estimates the true share | Right to Information request to the UT Engineering Department |
 | Official road list with V-class and width | V3 is inferred here, and widths are estimates | Same request; the Master Plan traffic chapter has road section drawings |
 | 28 scanned zoning sheets | Only titles are captured | Read by OCR or by hand |
 | Exact position of zoning sheets 26, 32-B and 32-C | Placed by hand, 10 to 22 m uncertain | Ask for a georeferenced copy |

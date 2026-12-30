@@ -55,6 +55,15 @@ for i, (m, n, u, cs) in enumerate([("tree_cover_pct", "Tree cover", "%", ["#e3ef
     S[S.sector == "45"].boundary.plot(ax=a, color=INK, lw=2.5)
     q = f.add_axes([.03 + .5 * i, .075, .16, .018]); q.imshow([list(range(100))], cmap=cm, aspect="auto"); q.axis("off"); f.text(.2 + .5 * i, .084, f"{lo:.0f} to {hi2:.0f}{u}", fontsize=12, color=SOFT, va="center")
 save(f, "shade_heat")
+# mapped track against the street survey
+V = csv("cycle_track_survey"); f = fig("The map misses a lot of cycle track, most of all in the newest sectors", "Share of main road length with a track or path beside it, each direction counted separately", "Lines show the likely range. Survey: 283 points on unmapped stretches, seen on Google Street View; an estimate, not a ground check. Map: OpenStreetMap contributors.", h=5.6)
+a = f.add_axes([.17, .13, .76, .62]); y = [3.35, 2, 1, 0]; nm = ["Whole city", "Sectors 1 to 30", "Sectors 31 to 47", "Sectors 48 to 63"]
+a.barh([v + .19 for v in y], V.mapped_share_pct, height=.32, color=ROAD); a.barh([v - .19 for v in y], V.estimated_share_pct, height=.32, color=BLUE)
+a.hlines([v - .19 for v in y], V.estimated_low, V.estimated_high, color=INK, lw=2)
+for v, q in zip(y, V.itertuples()): a.text(q.mapped_share_pct + 1, v + .19, f"{q.mapped_share_pct}%", va="center", fontsize=13); a.text(q.estimated_high + 1, v - .19, f"about {q.estimated_share_pct}%", va="center", fontsize=13, weight="bold")
+a.set_yticks(y, nm); a.set_xticks([]); a.set_xlim(0, 110); a.tick_params(length=0); a.axvline(0, color=ROAD, lw=1); [s.set_visible(False) for s in a.spines.values()]
+f.legend(handles=[Patch(color=ROAD, label="On OpenStreetMap"), Patch(color=BLUE, label="Map plus street survey")], loc="upper right", bbox_to_anchor=(.95, .84), ncol=2, frameon=False, fontsize=12); save(f, "cycle_survey")
+
 # 4 phases
 P = csv("phase_comparison"); f = fig("The newest sectors have the fewest tall trees", "Phase I: Sectors 1 to 30. Phase II: 31 to 47. Phase III: 48 to 56, 61 and 63", "Tree images are mostly from 2009 to 2020, so recent planting in newer sectors is missed.", h=4.9)
 for i, (m, n, col) in enumerate([("tree_cover_pct", "Tree cover", GREEN), ("park_pct", "Mapped park", PALE)]): bars(f.add_axes([.09 + .48 * i, .13, .36, .53]), "Phase " + P.phase, P[m].tolist(), [f"{v:.0f}%" for v in P[m]], col, n)

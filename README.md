@@ -4,9 +4,9 @@ Public space, cycle tracks, shade, crashes, land use and zoning for Chandigarh, 
 
 **[Open the interactive map](https://abhedmanocha.github.io/chandigarh-urban-data/)**
 
-**In short:** a tenth of the land zoned as public space is now inside a campus, temple or other building. Cycle tracks stop and start again, with seven breaks that show no path in Street View. The newest sectors have the fewest tall trees. Four in ten people killed on the roads in 2025 were walking.
+**In short:** a tenth of the land zoned as public space is now inside a campus, temple or other building. About three quarters of main road length has a cycle track or similar path beside it, but it stops and starts: seven breaks show no path in Street View. The newest sectors have the fewest tall trees. Four in ten people killed on the roads in 2025 were walking.
 
-None of this has been checked on the ground yet. The cycle breaks and the ten places were looked at in Google Street View and Google Earth in December 2026. Only the findings are published here, not the point-by-point observations. Each section says what to verify before publishing.
+None of this has been checked on the ground yet. The cycle breaks, the ten places and 283 points on main roads were looked at in Google Street View and Google Earth in December 2026. Only the findings are published here, not the point-by-point observations. Each section says what to verify before publishing.
 
 ## What the data shows
 
@@ -27,9 +27,18 @@ None of this has been checked on the ground yet. The cycle breaks and the ten pl
 
 - OpenStreetMap shows 16 breaks between two tracks, about 6 km in all. Street View shows no path on seven of them (2.6 km), a path on part of three (2.0 km) and a path on three (1.1 km). Three are unclear.
 - The longest with no path seen are on Pashchim Marg by Sector 25 (about 700 m) and on Chandi Path between Sectors 29 and 30 (about 660 m).
-- At least 143 of 233 km of main road has a track, counting each direction separately. The real figure is higher, because the map misses some.
+- A second, blind look agreed: at none of the seven did a new view show a path.
 
-*Before publishing:* walk the break. Only one or two points were looked at on each, some photos date from 2022, and a photo cannot show whether a path is officially a cycle track.
+![Mapped track share against the street survey estimate, for the city and three groups of sectors](outputs/cycle_survey.png)
+
+- **About 77% of main road length has a track or similar path beside it** (likely range 73 to 80%), counting each direction separately. OpenStreetMap shows 62%.
+- On stretches where the map shows no track, a path is there about half the time.
+- The gap between old and new sectors is much smaller than the map suggests: about 68% around Sectors 48 to 63 (60 to 85%) and 88% around Sectors 31 to 47 (80 to 90%). The ranges overlap slightly, so do not lead with it.
+- Madhya Marg stands out: no path at any of the 12 points on its unmapped stretches, about 2.7 km.
+
+**How the survey was done:** 283 points, about 250 m apart, on every main road stretch with no mapped track. AI agents scored the left roadside in Google Street View without knowing the map's answer or each other's; 29 points were unclear and are left out. As tests, a path was seen at 25 of 30 points where the map shows one, and 30 of 32 repeat looks agreed. So the estimate is more likely low than high. "Path" includes 10 points with block paving set back from the road. The ranges cover sampling only.
+
+*Before publishing:* walk the break. Only one to three points were looked at on each, some photos date from 2022, and a photo cannot show whether a path is officially a cycle track.
 
 ### 3. The newest sectors have the fewest tall trees
 
@@ -37,7 +46,7 @@ None of this has been checked on the ground yet. The cycle breaks and the ten pl
 
 - Tree cover is 15% in Phase III and 27% in Phase I. Some of that gap is age, because the tree images are mostly from 2009 to 2020.
 
-**Correction, 29 December 2026:** this section used to say that Phase III has cycle track on 13% of its main roads, against 80% in Phase II. That is withdrawn. At 9 of 14 random Phase III spots where OpenStreetMap shows no track, Street View shows a path, one with a bicycle painted on it. The difference may be in the map, not the city.
+**Correction, 29 December 2026:** this section used to say that Phase III has cycle track on 13% of its main roads, against 80% in Phase II. That is withdrawn: most of the difference was in the map, not the city. See section 2 for the survey figures.
 
 ### 4. Shade is uneven, and Sector 45 stands out
 
@@ -56,7 +65,7 @@ None of this has been checked on the ground yet. The cycle breaks and the ten pl
 - In 2025, 35 of the 86 people killed were walking: [41%, against about 20% nationally](https://www.tribuneindia.com/news/chandigarh/accident-deaths-chandigarh-roads-second-safest-pedestrian-toll-a-concern/).
 - [Deaths fell](https://www.tribuneindia.com/news/chandigarh/460-dead-39-lakh-challans-issued-on-ut-roads-in-over-5-yrs/) from 96 in 2021 to 67 in 2023, then rose to 86 in 2025. Another 53 people died between 1 January and 16 August 2026.
 - Two of the [five busiest junctions counted](https://www.tribuneindia.com/news/chandigarh/5-chandigarh-intersections-take-maximum-traffic-load-413144), Tribune Chowk and Transport Chowk, are on Purv Marg.
-- Two of four official black spots could be placed: Kalagram and Housing Board on Madhya Marg, five deaths each in 2023 to 2025. Neither has a mapped track within 400 m, and Street View shows none near the junctions. This does not show cause.
+- Two of four official black spots could be placed: Kalagram and Housing Board on Madhya Marg, five deaths each in 2023 to 2025. Neither has a mapped track within 400 m, and Street View shows only stretches of block paving nearby. This does not show cause.
 
 ### 6. Taller buildings are proposed where the city is thinnest
 
@@ -126,6 +135,7 @@ All files are in `data/derived/`. Map layers are GeoJSON in WGS84, most with a C
 | `zoning_sheet_quality.csv` | How well each sheet fits today's streets and buildings | Zoning sheets, Overture |
 | `sector17_blocks` | Building blocks in Sector 17 | Layout plan |
 | `open_space_buildings` | Each public space zone: area, buildings, campuses, built share by year | Zoning, Overture, OpenStreetMap, Google |
+| `cycle_track_survey.csv` | Estimated share of main road with a track, city and phases | Street survey, OpenStreetMap |
 | `cycle_gaps`, `cycle_track_by_road.csv` | Stretches of main road with no mapped track; share by road | OpenStreetMap |
 | `crash_locations_reported`, `crash_totals_reported.csv` | Black spots, and yearly crashes, deaths and injuries, 2021 to August 2026 | Chandigarh Traffic Police and road ministry, via The Tribune |
 | `traffic_junction_counts_reported` | Peak-hour vehicles at five junctions | RITES, via The Tribune |

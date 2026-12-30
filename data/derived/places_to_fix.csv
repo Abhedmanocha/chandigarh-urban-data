@@ -1,6 +1,6 @@
 id,kind,place,evidence,check_first,longitude,latitude
-1,crash black spot,"Housing Board light point, Madhya Marg","5 deaths in 2023-2025; no cycle track mapped within 400 m, nearest 2.7 km away; none seen in Street View near the junction",Which road users died,76.83741,30.70823
-2,crash black spot,"Kalagram, Madhya Marg","5 deaths in 2023-2025; no cycle track mapped within 400 m, nearest 1.7 km away; none seen in Street View near the junction",Which road users died,76.82623,30.71009
+1,crash black spot,"Housing Board light point, Madhya Marg","5 deaths in 2023-2025; no cycle track mapped within 400 m, nearest 2.7 km away; Street View shows only stretches of block paving nearby, no asphalt track",Which road users died,76.83741,30.70823
+2,crash black spot,"Kalagram, Madhya Marg","5 deaths in 2023-2025; no cycle track mapped within 400 m, nearest 1.7 km away; Street View shows only stretches of block paving nearby, no asphalt track",Which road users died,76.82623,30.71009
 3,cycle track break,"Pashchim Marg, between Sectors 25 and 38","704 m of main road with no track mapped, between two stretches that have one; none seen on this side in Street View",Walk it: only one or two points were looked at,76.74665,30.74964
 4,cycle track break,"Chandi Path, between Sectors 29 and 30","658 m of main road with no track mapped, between two stretches that have one; none seen on this side in Street View",Walk it: only one or two points were looked at,76.79093,30.71363
 5,cycle track break,"Chandi Path, between Sectors 26 and 26E","300 m of main road with no track mapped, between two stretches that have one; none seen on this side in Street View",Walk it: only one or two points were looked at,76.80858,30.72453
