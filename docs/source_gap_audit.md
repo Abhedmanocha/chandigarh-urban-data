@@ -12,7 +12,7 @@
 | Amendments from 2015 to 2025 | Not collected | Gazette notifications |
 | Zoning for the remaining sectors | No usable sheet was found for them on the official page | Ask the Department of Urban Planning |
 | Architectural control drawings | About 250 more PDFs are listed; the index is saved in `data/raw/web` | Same method as the zoning sheets |
-| Google Earth imagery | Google's terms restrict bulk extraction and tracing | Used by eye only, see `metadata/street_view_check.csv`; Sentinel-2 for open imagery |
+| Google Earth imagery | Google's terms restrict bulk extraction and tracing | Used to check places; findings are published, point-by-point observations are not; Sentinel-2 for open imagery |
 | Traffic counts by road | Only peak-hour figures for five junctions, and 2009 capacity ratios for nine roads | Chandigarh Traffic Police and the RITES mobility study |
 | Crash records with place and road user | Yearly totals and four black spots came from news reports; the police 2023 report did not download | Request the records from Chandigarh Traffic Police |
 | When campuses were allotted on public space | Satellite series starts in 2016, after most were built | Estate Office allotment records |

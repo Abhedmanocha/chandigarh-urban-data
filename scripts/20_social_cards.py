@@ -41,7 +41,7 @@ o = rd("open_space_buildings"); t, n = o.taken_m2.sum() / 4046.856, o.area_m2.su
 f = card("A tenth of planned public space is in other use", "Change of use, not proof of a breach. Sources: Chandigarh Administration, OpenStreetMap, Overture."); a = city(f, o.total_bounds); o[~hi].plot(ax=a, color=PALE); o[hi].plot(ax=a, color=GREEN)
 side(f, f"{t:.0f} acres", f"of {n:.0f} zoned as public space\nare now inside a campus,\nplace of worship or building", [Patch(color=GREEN, label="20% or more in other use"), Patch(color=PALE, label="Less than 20%")]); save(f, "2_public_space")
 
-c = rd("cycle_infrastructure_osm"); g = rd("cycle_gaps"); g = g[g.gap_type == "break between two tracks"]; g = g[g.street_view == "no path seen"]
+c = rd("cycle_infrastructure_osm"); g = rd("cycle_gaps"); g = g[g.gap_type == "break between two tracks"]; import csv as csv_; g = g[g.gap_id.map({c["check_id"]: c["result"] for c in csv_.DictReader(open("private/street_view_check.csv"))}) == "no path seen"]
 f = card("Cycle tracks stop and start again", "Tracks as mapped in OpenStreetMap; some exist unmapped. Breaks checked in Street View. © OpenStreetMap contributors."); a = city(f, grid); c[c.kind == "track"].plot(ax=a, color=BLUE, lw=2.4); g.plot(ax=a, color=ORANGE, lw=8)
 side(f, f"{len(g)} breaks", f"between two tracks,\n{g.length_m.sum() / 1000:.1f} km in all, where\nStreet View shows no path", [Line2D([], [], color=BLUE, lw=4, label="Cycle track"), Line2D([], [], color=ORANGE, lw=9, label="Break"), Line2D([], [], color=ROAD, lw=2, label="Other main road")]); save(f, "3_cycle_breaks")
 

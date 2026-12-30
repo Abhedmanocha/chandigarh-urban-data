@@ -6,7 +6,7 @@ Public space, cycle tracks, shade, crashes, land use and zoning for Chandigarh, 
 
 **In short:** a tenth of the land zoned as public space is now inside a campus, temple or other building. Cycle tracks stop and start again, with seven breaks that show no path in Street View. The newest sectors have the fewest tall trees. Four in ten people killed on the roads in 2025 were walking.
 
-None of this has been checked on the ground yet. The cycle breaks and the ten places were [looked at by eye](metadata/street_view_check.csv) in Google Street View and Google Earth in December 2026. Each section says what to verify before publishing.
+None of this has been checked on the ground yet. The cycle breaks and the ten places were looked at in Google Street View and Google Earth in December 2026. Only the findings are published here, not the point-by-point observations. Each section says what to verify before publishing.
 
 ## What the data shows
 
@@ -153,7 +153,7 @@ All files are in `data/derived/`. Map layers are GeoJSON in WGS84, most with a C
 - **Changes to the Master Plan were approved in September 2026 but are not in force yet.** Land use tables and the land use map here show the plan without them. Sector 22 is not affected. See [docs/master_plan_changes.md](docs/master_plan_changes.md).
 - **Sector 22 plots show the 1953 zoning, not today's plots, use or building rules.** They are not a legal survey. Rows of houses sit within about 1 to 1.5 m of today's buildings at the median, measured across the row. Position along a row is less certain, by up to about 8 m on sheet 22-C.
 - **Public space zones are planning categories.** The old rules allowed some educational and community buildings on them. A building there is a change of use to look into, not proof of a breach.
-- **A cycle gap means no track in OpenStreetMap,** which misses many. Use the `street_view` column, and do not compare track shares between sectors, phases or roads.
+- **A cycle gap means no track in OpenStreetMap,** which misses many. Do not compare track shares between sectors, phases or roads.
 - **Tree heights come from images mostly taken between 2009 and 2020,** so recent planting in newer sectors is missed. Heat is surface temperature at about 10:55 am, not air temperature.
 - **Crash and traffic figures are from news reports of official data.** The 2024 total was first reported as 81 deaths, then settled at 75. The 2024 pedestrian and cyclist counts date from the earlier figure. Junction counts were published in 2022 with no survey date.
 - **Zoning sheets show the plan on the date of each drawing.** Most sit within a few metres. 10-C may be off by 20 m; 10-B, 11-C and 23-A had few streets to match. Sheets 26, 32-B and 32-C were placed by hand from road junctions and printed dimensions, so allow 10 to 22 m. See `metadata/zoning_review.csv`.

@@ -9,8 +9,9 @@ import geopandas as gpd, pandas as pd
 U = 32643; out = []
 def add(kind, place, why, check, g): out.append({"kind": kind, "place": place, "evidence": why, "check_first": check, "geometry": g.representative_point() if g.geom_type != "Point" else g})
 k = gpd.read_file("data/derived/crash_locations_reported.geojson").to_crs(U); k = k[k.source.str.contains("2026") & (k.track_pct_of_main_road_within_400m == 0)].sort_values(["deaths", "nearest_track_m"], ascending=False)
+import csv as csv_; sv = {c["check_id"]: c["result"] for c in csv_.DictReader(open("private/street_view_check.csv"))}   # point results are private; only findings are published
 for _, r in k.head(2).iterrows(): add("crash black spot", r.place, f"{r.deaths:.0f} deaths in 2023-2025; no cycle track mapped within 400 m, nearest {r.nearest_track_m / 1000:.1f} km away; none seen in Street View near the junction", "Which road users died", r.geometry)
-g = gpd.read_file("data/derived/cycle_gaps.geojson").to_crs(U); g = g[(g.gap_type == "break between two tracks") & (g.street_view == "no path seen")].sort_values("length_m", ascending=False); used = []
+g = gpd.read_file("data/derived/cycle_gaps.geojson").to_crs(U); g = g[(g.gap_type == "break between two tracks") & (g.gap_id.map(sv) == "no path seen")].sort_values("length_m", ascending=False); used = []
 for _, r in g.iterrows():
     if len(used) == 3: break
     if any(r.geometry.distance(x) < 150 for x in used): continue

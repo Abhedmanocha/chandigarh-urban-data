@@ -93,10 +93,7 @@ Same meaning as the Sector 22 layers, for all sheets. `covered_today_pct` is the
 | `mapped_there_osm` | Names or types of places mapped in the zone |
 
 ## cycle_gaps
-`gap_type` is a break between two tracks, a track that ends, or no track on either side. Each direction of a divided road is a separate row. `where` names the nearest sectors. `street_view` is what Google Street View showed on that side, for breaks between two tracks only: path seen, path on part, no path seen, or unclear.
-
-## metadata/street_view_check.csv
-What was seen by eye in Google Street View and Google Earth on 29 December 2026, with the date of each photo. Several points in one row are separated by semicolons. A photo cannot show whether a path is officially a cycle track. Nothing was traced or copied from the images.
+`gap_type` is a break between two tracks, a track that ends, or no track on either side. Each direction of a divided road is a separate row. `where` names the nearest sectors.
 
 ## crash_locations_reported, crash_totals_reported.csv
 Copied from news reports of official data. Blank coordinates mean the place could not be located with confidence. In the totals, `period` marks 2026 as a part year. `pedestrian_deaths` and `cyclist_deaths` come from other reports, named in `road_user_source`. The 2024 ones were counted when the year stood at 81 deaths, later settled at 75, so do not divide one by the other.
